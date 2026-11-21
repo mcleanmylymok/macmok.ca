@@ -5,17 +5,9 @@
   --ff-headings: "Kanit", sans-serif;
   --ff-body: "Kanit", sans-serif;
 
-  --primary-h: 14;
-  --primary-s: 74%;
-  --primary-l: 55%;
-
-  --secondary-h: 185;
-  --secondary-s: 65%;
-  --secondary-l: 27%;
-
-  --tertiary-h: 43;
-  --tertiary-s: 85%;
-  --tertiary-s: 71%;
+  --primary: oklch(0.6440 0.1716 37.29);
+  --secondary: oklch(0.4817 0.0749 204.19);
+  --tertiary: oklch(0.8704 0.1166 88.36);
 
   --lh-p: clamp(1.3rem, 0.956vw + 0.694rem, 1.7rem);
   --lh-headings: clamp(4rem, 1.53vw + 1.194rem, 4.5rem);

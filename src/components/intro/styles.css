@@ -7,14 +7,14 @@
   }
   [class$="-intro__eyebrow"] {
     font-size: var(--fs-p);
-    line-height: var(--lh-body);
+    line-height: var(--lh-p);
     text-transform: uppercase;
     font-weight: var(--fw-bold);
     letter-spacing: var(--ls-sm);
   }
   [class$="-intro__marketing-heading"] {
     font-weight: var(--fw-bold);
-    line-height: var(--lh-headinsgs);
+    line-height: var(--lh-headings);
 
     /* Switching font sizes */
     &[data-size="content-section"] {

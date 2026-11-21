@@ -1,6 +1,6 @@
 /* 
     This is the ChampCSS buttons plugin. It is used to easily create button content through a variety of variants and styles. NOTE: this plugin has a lot of classes, so if you're using a certain style as a default, you might want to consider baking it into the standard .standard-btn class.
-    The content in this file is layered under the `chapmp-btns` layer, which is a custom layer for ChampCSS. This allows you to easily override the styles in your own CSS files if needed.
+    The content in this file is layered under the `champ-btns` layer, which is a custom layer for ChampCSS. This allows you to easily override the styles in your own CSS files if needed.
 
     Here's a brief overview of how this plugin works:
     - The `.standard-btn` class is the base class for all buttons. It includes the default styles for buttons.
@@ -15,7 +15,7 @@
   /* Custom button classes, or overrides go here */
 }
 
-@layer chapmp-btns {
+@layer champ-btns {
   @mixin btn($theme, $outline: null) {
     place-self: flex-start;
     background-color: var(--primary-btn__bg);

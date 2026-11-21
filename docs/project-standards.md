@@ -42,9 +42,8 @@ This file contains all the coding standards for my website.
     - If creating something a little bit more complicated, scope variables locally 
     - don'don't use pre-determined breakpoints  
 - Colour
-    - If creating a transparency, create it with color-mix()
-    - If creating colour varants, create it with color-mix()
-    - Current colour mode -- HSL (soon to be converted to OKLCH)
+    - Use OKLCH for colour values and the ChampCSS semantic colour tokens
+    - Create transparencies and colour variants with color-mix(in oklch, ...)
 - Use container queries/:has(>&) for anything that can be stuffed into a different area of a webpage
 - Use a mobile-first styling approach for most things 
 - Make use of utility mixins whenever possible 

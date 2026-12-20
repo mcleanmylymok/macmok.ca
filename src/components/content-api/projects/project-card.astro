@@ -1,0 +1,57 @@
+---
+import type { CollectionEntry } from "astro:content";
+import { getEntry } from "astro:content";
+
+type Props = {
+  content: CollectionEntry<"projects">;
+};
+
+const { content } = Astro.props as Props;
+const { title, creator, mediums, categories, featuredImg, link } = content.data;
+
+const [resolvedCreator, resolvedMediums, resolvedCategories] = await Promise.all([
+  getEntry(creator),
+  Promise.all(mediums.map(({ medium }) => getEntry(medium))).then((entries) =>
+    entries.filter((entry) => entry !== undefined),
+  ),
+  Promise.all(categories.map(({ category }) => getEntry(category))).then(
+    (entries) => entries.filter((entry) => entry !== undefined),
+  ),
+]);
+---
+
+<article class="project-card">
+  <!-- Content Wrapper -->
+  <div class="project-card__content-wrapper">
+    <h2 class="project-card__heading">
+      <a href={`/projects/${content.id}`}>{title}</a>
+    </h2>
+    {resolvedCreator && <p class="project-card__creator">By {resolvedCreator.data.name}</p>}
+    {resolvedMediums.length > 0 && (
+      <ul class="project-card__mediums">
+        {resolvedMediums.map((medium) => (
+          <li><a href={`/projects/by-medium/${medium.id}`}>{medium.data.name}</a></li>
+        ))}
+      </ul>
+    )}
+    {resolvedCategories.length > 0 && (
+      <ul class="category-list">
+          <!-- Nested loop -->
+          {resolvedCategories.map((c) => (
+            <a class="category-list__tag" href={`/blog/category/${c.id}`} title={`Go to the ${c.data.name} category page`}>{c.data.name}</a>
+          ))}
+        </ul>
+    )}
+   <!-- Links -->
+    <div class="project-card__links">
+       <a class="standard-btn project-card__link" href={`/projects/${content.id}`}>Project Details</a>
+        <a class="standard-btn--outline project-card__link" href={link}>Visit project</a>
+    </div>
+  </div>
+
+  <a href={`/projects/${content.id}`} aria-label={`View ${title} project details`}>
+    <figure class="project-card__media-wrapper">
+      <img src={featuredImg} alt={title} class="project-card__media" />
+    </figure>
+  </a>
+</article>

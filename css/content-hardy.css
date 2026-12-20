@@ -1,0 +1,23 @@
+@media (width > 45.625rem) {
+  .content-hardy__inner {
+    justify-content: center;
+    align-items: center;
+    text-align: center;
+    place-items: center;
+  }
+}
+
+.content-hardy__seo-heading {
+  --heading-letter-spacing: 0.35rem;
+  font-size: var(--fs-p);
+  letter-spacing: var(--heading-letter-spacing);
+  font-weight: var(--fw-regular);
+  order: -1;
+}
+
+.content-hardy__heading {
+  font-weight: var(--fw-bold);
+  font-size: var(--fs-h1);
+  line-height: var(--lh-headings);
+  max-inline-size: calc(var(--heading-width) - 1rem);
+}/*# sourceMappingURL=content-hardy.css.map */

@@ -1,0 +1,29 @@
+.error-section {
+  background-color: var(--primary-800);
+  padding-block: var(--section-padding-xl);
+}
+
+.error-section__inner {
+  gap: calc(var(--content-gap) / 2);
+}
+@media (width > 45.625rem) {
+  .error-section__inner {
+    justify-content: center;
+    align-items: center;
+    text-align: center;
+    place-items: center;
+  }
+  .error-section__inner a {
+    place-self: center;
+  }
+}
+
+.error-section__lede {
+  font-weight: var(--fw-bold);
+  font-size: var(--fs-h1);
+  line-height: var(--lh-headings);
+}
+
+.error-section__title {
+  font-size: var(--fs-h4);
+}/*# sourceMappingURL=404.css.map */

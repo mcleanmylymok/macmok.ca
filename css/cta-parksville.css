@@ -1,0 +1,14 @@
+@media (width > 45.625rem) {
+  .cta-parksville__heading {
+    inline-size: var(--heading-width);
+  }
+}
+
+@media (width > 45.625rem) {
+  .cta-parksville__inner {
+    justify-content: center;
+    align-items: center;
+    text-align: center;
+    place-items: center;
+  }
+}/*# sourceMappingURL=cta-parksville.css.map */

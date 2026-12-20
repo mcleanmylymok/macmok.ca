@@ -1,0 +1,45 @@
+---
+import { getCollection } from "astro:content";
+import Container from "../../../components/container.astro";
+import ProjectCard from "../../../components/content-api/projects/project-card.astro";
+import MainTemplate from "../../../templates/main-template.astro";
+
+export async function getStaticPaths() {
+  const [mediums, projects] = await Promise.all([
+    getCollection("mediums"),
+    getCollection("projects"),
+  ]);
+
+  return mediums
+    .map((medium) => ({
+      params: { medium: medium.id },
+      props: {
+        medium,
+        projects: projects
+          .filter((project) =>
+            project.data.mediums.some(
+              ({ medium: projectMedium }) => projectMedium.id === medium.id,
+            ),
+          )
+          .sort((a, b) => a.data.title.localeCompare(b.data.title)),
+      },
+    }))
+    .filter(({ props }) => props.projects.length > 0);
+}
+
+const { medium, projects } = Astro.props;
+---
+
+<MainTemplate title={`${medium.data.name} Projects`}>
+  <section class="projects-hero">
+    <Container customClass="projects-hero__inner">
+      <h1>{medium.data.name} Projects</h1>
+    </Container>
+  </section>
+
+  <section class="project-gallery">
+    <Container customClass="project-gallery__inner">
+      {projects.map((project) => <ProjectCard content={project} />)}
+    </Container>
+  </section>
+</MainTemplate>

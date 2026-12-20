@@ -1,0 +1,31 @@
+---
+import MainTemplate from "../../templates/main-template.astro";
+import Container from "../../components/container.astro";
+import Intro from "../../components/intro/index.astro";
+import ProjectCard from "../../components/content-api/projects/project-card.astro";
+import { getCollection } from "astro:content";
+
+const projects = (await getCollection("projects")).sort((a, b) =>
+  a.data.title.localeCompare(b.data.title),
+);
+---
+
+<MainTemplate title="Projects" lede="A selection of my projects">
+  <section class="projects-hero">
+    <Container customClass="projects-hero__inner">
+      <Intro
+        blockName="projects-hero"
+        hasEyebrow={false}
+        marketingHeading="Projects"
+        lede="A selection of my projects"
+        situation="hero"
+      />
+    </Container>
+  </section>
+
+  <section class="project-gallery">
+    <Container customClass="project-gallery__inner">
+      {projects.map((project) => <ProjectCard content={project} />)}
+    </Container>
+  </section>
+</MainTemplate>

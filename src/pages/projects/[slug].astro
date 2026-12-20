@@ -1,0 +1,60 @@
+---
+import MainTemplate from "../../templates/main-template.astro";
+import Container from "../../components/container.astro";
+import { getCollection, getEntry, render } from "astro:content";
+
+export async function getStaticPaths() {
+  const projects = await getCollection("projects");
+
+  return projects.map((project) => ({
+    params: { slug: project.id },
+    props: { project },
+  }));
+}
+
+const { project } = Astro.props;
+const { title, creator, mediums, categories, featuredImg, link } = project.data;
+const { Content } = await render(project);
+
+const [resolvedCreator, resolvedMediums, resolvedCategories] = await Promise.all([
+  getEntry(creator),
+  Promise.all(mediums.map(({ medium }) => getEntry(medium))).then((entries) =>
+    entries.filter((entry) => entry !== undefined),
+  ),
+  Promise.all(categories.map(({ category }) => getEntry(category))).then(
+    (entries) => entries.filter((entry) => entry !== undefined),
+  ),
+]);
+---
+
+<MainTemplate title={title}>
+  <section class="project-hero">
+    <Container width="standard" customClass="project-hero__inner">
+      <p class="project-hero__eyebrow">Project</p>
+      <h1 class="project-hero__heading">{title}</h1>
+      {resolvedCreator && <p class="project-hero__creator">By {resolvedCreator.data.name}</p>}
+
+      {resolvedMediums.length > 0 && (
+        <ul class="project-hero__mediums">
+          {resolvedMediums.map((medium) => <li>{medium.data.name}</li>)}
+        </ul>
+      )}
+      {resolvedCategories.length > 0 && (
+        <ul class="project-hero__categories">
+          {resolvedCategories.map((category) => <li>{category.data.name}</li>)}
+        </ul>
+      )}
+
+      <a class="standard-btn project-hero__link" href={link}>Visit project</a>
+      <img src={featuredImg} alt={title} class="project-hero__image" />
+    </Container>
+  </section>
+
+  <section class="project-content">
+    <Container width="standard" customClass="project-content__inner">
+      <article class="project-content__body">
+        <Content />
+      </article>
+    </Container>
+  </section>
+</MainTemplate>

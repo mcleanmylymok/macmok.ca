@@ -1,0 +1,32 @@
+@media (width > 45.625rem) {
+  .services__heading {
+    justify-content: center;
+    align-items: center;
+    text-align: center;
+    place-items: center;
+  }
+}
+
+.services__list {
+  display: grid;
+  gap: var(--grid-gap);
+}
+
+.service {
+  display: grid;
+  grid-template-columns: var(--grid-2);
+  gap: var(--grid-gap-extra);
+  align-items: center;
+}
+
+.service__content {
+  display: grid;
+  gap: var(--content-gap);
+  max-width: var(--content-max-width);
+}
+
+@media (width > 45.625rem) {
+  .services__list li:nth-child(even) .service__media-wrapper {
+    order: -1;
+  }
+}/*# sourceMappingURL=services.css.map */

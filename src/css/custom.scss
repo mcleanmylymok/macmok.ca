@@ -85,3 +85,23 @@
   font-size: var(--icon-size);
 }
   
+// Content stuff
+
+.category-list {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--gap-sm);
+  order: -1;
+ 
+}
+
+.category-list__tag {
+  --tag-color: var(--primary);
+  padding: var(--sp-100);
+  background: color-mix(in srgb, var(--tag-color) 15%, var(--white));
+
+  // colouring even ones 
+  &:nth-child(even) {
+    --tag-color: var(--secondary);
+  }
+}

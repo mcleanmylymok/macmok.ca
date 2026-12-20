@@ -1,0 +1,84 @@
+---
+
+// assets
+import { Image } from "astro:assets";
+import press from "../../media/blog/press.png"
+// component imports
+import Container from "../../components/container.astro";
+import MainTemplate from "../../templates/main-template.astro";
+import Intro from "../../components/intro/index.astro";
+import Article from "../../components/content-api/articles/article-card.astro";
+
+import { getCollection } from "astro:content";
+import type { CollectionEntry } from "astro:content";
+import type { GetStaticPaths, Page } from "astro";
+
+interface Props {
+  page: Page<CollectionEntry<"articles">>;
+}
+
+export const getStaticPaths: GetStaticPaths = async ({ paginate }) => {
+  const articles = (await getCollection("articles")).sort(
+    (a, b) => b.data.date.valueOf() - a.data.date.valueOf()
+  );
+
+  return paginate(articles, { pageSize: 5});
+}
+
+const { page } = Astro.props;
+---
+
+<MainTemplate title="Blog" lede="Find all my brilliant blog articles here">
+  <section class="blog-hero">
+    <Container 
+    customClass="blog-hero__inner">
+      <Intro
+        blockName="blog-hero"
+        Eyebrow="Blog"
+        marketingHeading="Learn Valuable Skills to Level Up Your Media Production"
+        lede="Explore my vast library of tutorials, reviews, and guides. All centered around giving you my practical training, while simultaneously entertaining you."
+      />
+    </Container>
+  </section>
+
+  <section class="site-list">
+    <Container customClass="post-list__inner">
+      <h2 class="sr-only">Recent posts</h2>
+      <ul class="">
+        {page.data.map((article) => (
+          <li class="post-list__post-wrapper"><Article content={article} /></li>
+        ))}
+      </ul>
+      {page.lastPage > 1 && (
+        <nav class="site-pagination" aria-label="Blog pagination">
+          {page.url.prev && (
+            <a class="site-pagination__link" href={page.url.prev} rel="prev">
+              Previous
+            </a>
+          )}
+          <span class="site-pagination__status">
+            Page {page.currentPage} of {page.lastPage}
+          </span>
+          {page.url.next && (
+            <a class="site-pagination__link" href={page.url.next} rel="next">
+              Next
+            </a>
+          )}
+        </nav>
+      )}
+    </Container>
+  </section>
+
+  <!-- substack -->
+   <section class="press">
+    <Container customClass="press__inner">
+      <div class="press__inner">
+        <article class="press-intro" data-intro-alignment="center" data-intro-theme="dark"><h2 class="press-intro__marketing-heading">Looking For Less Technical Articles?</h2><p class="press-intro__lede">If you still want my insights, but are not interested in all the technical articles, consider following me on Substack.</p><a href="https://macmok05.substack.com/" class="standard-btn" target="_blank" style="
+">Visit My Publication</a></article>
+        <figure class="press__media-wrapper">
+          <Image src={press} title="A screenshot of the MacMok Press homepage" alt="A screenshot of the MacMok Press homepage" class:list="press__media"/>
+        </figure>
+      </div>
+    </Container>
+   </section>
+</MainTemplate>

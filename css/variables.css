@@ -1,0 +1,772 @@
+/* 
+  This file contains all the varibles used in ChampCSS. here you can find the primary colours, and other variables that are used throughout the framework. You can override these variables in your own CSS files, or in the `custom.css` file.
+
+  You can also add your own variables here, or in the `custom.css` file. This file is a good place to start if you want to customize the look and feel of your website.
+
+  The semantic colour tokens use OKLCH and generate perceptually mixed variants with color-mix().
+  Legacy base, shade, and transparency token names are retained for existing site styles.
+
+  Font families, sizes, and other variables are also defined in this file. You can change these values to create a different look and feel for your website.
+  The syntax for font variables is as follows:
+  - `--font-family__primary`: This variable defines the primary font family used in the framework. You can change this value to use a different font family.
+  - `--font-family__secondary`: This variable defines the secondary font family used in the framework. You can change this value to use a different font family.
+
+*/
+:root {
+  /* =====
+  COLOURS
+  ===== */
+  --primary: oklch(0.3291 0.0746 301.67);
+  --secondary: oklch(0.4150 0.0992 261.70);
+  --tertiary: oklch(0.8306 0.0740 128.26);
+  --surface: oklch(0.6325 0.0337 265.2);
+  --accent: oklch(0.9235 0.1046 132);
+  --danger: oklch(0.6786 0.2095 24.66);
+  --success: oklch(0.9219 0.1856 133.03);
+  --info: oklch(0.9084 0.1151 200.1);
+  --warning: oklch(0.8519 0.1166 70.46);
+  /* Semantic color variants */
+  --primary-ultra-dark: color-mix(in oklch, var(--primary) 20%, black);
+  --primary-dark: color-mix(in oklch, var(--primary) 30%, black);
+  --primary-mid: color-mix(in oklch, var(--primary) 50%, black);
+  --primary-light: color-mix(in oklch, var(--primary) 70%, white);
+  --primary-ultra-light: color-mix(in oklch, var(--primary) 20%, white);
+  --secondary-ultra-dark: color-mix(in oklch, var(--secondary) 20%, black);
+  --secondary-dark: color-mix(in oklch, var(--secondary) 30%, black);
+  --secondary-mid: color-mix(in oklch, var(--secondary) 50%, black);
+  --secondary-light: color-mix(in oklch, var(--secondary) 70%, white);
+  --secondary-ultra-light: color-mix(in oklch, var(--secondary) 20%, white);
+  --tertiary-ultra-dark: color-mix(in oklch, var(--tertiary) 20%, black);
+  --tertiary-dark: color-mix(in oklch, var(--tertiary) 30%, black);
+  --tertiary-mid: color-mix(in oklch, var(--tertiary) 50%, black);
+  --tertiary-light: color-mix(in oklch, var(--tertiary) 70%, white);
+  --tertiary-ultra-light: color-mix(in oklch, var(--tertiary) 20%, white);
+  --surface-ultra-dark: color-mix(in oklch, var(--surface) 20%, black);
+  --surface-dark: color-mix(in oklch, var(--surface) 30%, black);
+  --surface-mid: color-mix(in oklch, var(--surface) 50%, black);
+  --surface-light: color-mix(in oklch, var(--surface) 70%, white);
+  --surface-ultra-light: color-mix(in oklch, var(--surface) 20%, white);
+  --accent-ultra-dark: color-mix(in oklch, var(--accent) 20%, black);
+  --accent-dark: color-mix(in oklch, var(--accent) 30%, black);
+  --accent-mid: color-mix(in oklch, var(--accent) 50%, black);
+  --accent-light: color-mix(in oklch, var(--accent) 70%, white);
+  --accent-ultra-light: color-mix(in oklch, var(--accent) 20%, white);
+  --danger-ultra-dark: color-mix(in oklch, var(--danger) 20%, black);
+  --danger-dark: color-mix(in oklch, var(--danger) 30%, black);
+  --danger-mid: color-mix(in oklch, var(--danger) 50%, black);
+  --danger-light: color-mix(in oklch, var(--danger) 70%, white);
+  --danger-ultra-light: color-mix(in oklch, var(--danger) 20%, white);
+  --success-ultra-dark: color-mix(in oklch, var(--success) 20%, black);
+  --success-dark: color-mix(in oklch, var(--success) 30%, black);
+  --success-mid: color-mix(in oklch, var(--success) 50%, black);
+  --success-light: color-mix(in oklch, var(--success) 70%, white);
+  --success-ultra-light: color-mix(in oklch, var(--success) 20%, white);
+  --info-ultra-dark: color-mix(in oklch, var(--info) 20%, black);
+  --info-dark: color-mix(in oklch, var(--info) 30%, black);
+  --info-mid: color-mix(in oklch, var(--info) 50%, black);
+  --info-light: color-mix(in oklch, var(--info) 70%, white);
+  --info-ultra-light: color-mix(in oklch, var(--info) 20%, white);
+  --warning-ultra-dark: color-mix(in oklch, var(--warning) 20%, black);
+  --warning-dark: color-mix(in oklch, var(--warning) 30%, black);
+  --warning-mid: color-mix(in oklch, var(--warning) 50%, black);
+  --warning-light: color-mix(in oklch, var(--warning) 70%, white);
+  --warning-ultra-light: color-mix(in oklch, var(--warning) 20%, white);
+  /* Semantic color roles */
+  --site-color: var(--primary);
+  --site-hover-color: var(--primary-dark);
+  --secondary-site-color: var(--secondary);
+  --secondary-site-hover-color: var(--secondary-dark);
+  --black: color-mix(in oklch, var(--primary) 10%, black);
+  --white: color-mix(in oklch, var(--primary) 10%, white);
+  --text-color: var(--black);
+  --body-color: var(--white);
+  /* Legacy color token names retained for the site styles */
+  --primary-base: var(--primary);
+  --secondary-base: var(--secondary);
+  --tertiary-base: var(--tertiary);
+  --surface-base: var(--surface);
+  /* Background variant names consumed by existing components and page styles */
+  --primary-bg__ultra-dark: var(--primary-100);
+  --primary-bg__dark: var(--primary-300);
+  --primary-bg__mid: var(--primary-400);
+  --primary-bg__light: var(--primary-800);
+  --primary-bg__ultra-light: var(--primary-900);
+  --secondary-bg__ultra-dark: var(--secondary-100);
+  --secondary-bg__dark: var(--secondary-300);
+  --secondary-bg__mid: var(--secondary-400);
+  --secondary-bg__light: var(--secondary-800);
+  --secondary-bg__ultra-light: var(--secondary-900);
+  --tertiary-bg__ultra-dark: var(--tertiary-100);
+  --tertiary-bg__dark: var(--tertiary-300);
+  --tertiary-bg__mid: var(--tertiary-400);
+  --tertiary-bg__light: var(--tertiary-800);
+  --tertiary-bg__ultra-light: var(--tertiary-900);
+  --surface-bg__ultra-dark: var(--surface-100);
+  --surface-bg__dark: var(--surface-300);
+  --surface-bg__mid: var(--surface-400);
+  --surface-bg__light: var(--surface-700);
+  --surface-bg__ultra-light: var(--surface-800);
+  --primary-100: color-mix(in oklch, var(--primary) 10%, black);
+  --primary-100__trans-100: color-mix(in oklch, transparent, var(--primary-100) 10%);
+  --primary-100__trans-200: color-mix(in oklch, transparent, var(--primary-100) 20%);
+  --primary-100__trans-300: color-mix(in oklch, transparent, var(--primary-100) 30%);
+  --primary-100__trans-400: color-mix(in oklch, transparent, var(--primary-100) 40%);
+  --primary-100__trans-500: color-mix(in oklch, transparent, var(--primary-100) 50%);
+  --primary-100__trans-600: color-mix(in oklch, transparent, var(--primary-100) 60%);
+  --primary-100__trans-700: color-mix(in oklch, transparent, var(--primary-100) 70%);
+  --primary-100__trans-800: color-mix(in oklch, transparent, var(--primary-100) 80%);
+  --primary-100__trans-900: color-mix(in oklch, transparent, var(--primary-100) 90%);
+  --primary-200: color-mix(in oklch, var(--primary) 20%, black);
+  --primary-200__trans-100: color-mix(in oklch, transparent, var(--primary-200) 10%);
+  --primary-200__trans-200: color-mix(in oklch, transparent, var(--primary-200) 20%);
+  --primary-200__trans-300: color-mix(in oklch, transparent, var(--primary-200) 30%);
+  --primary-200__trans-400: color-mix(in oklch, transparent, var(--primary-200) 40%);
+  --primary-200__trans-500: color-mix(in oklch, transparent, var(--primary-200) 50%);
+  --primary-200__trans-600: color-mix(in oklch, transparent, var(--primary-200) 60%);
+  --primary-200__trans-700: color-mix(in oklch, transparent, var(--primary-200) 70%);
+  --primary-200__trans-800: color-mix(in oklch, transparent, var(--primary-200) 80%);
+  --primary-200__trans-900: color-mix(in oklch, transparent, var(--primary-200) 90%);
+  --primary-300: color-mix(in oklch, var(--primary) 30%, black);
+  --primary-300__trans-100: color-mix(in oklch, transparent, var(--primary-300) 10%);
+  --primary-300__trans-200: color-mix(in oklch, transparent, var(--primary-300) 20%);
+  --primary-300__trans-300: color-mix(in oklch, transparent, var(--primary-300) 30%);
+  --primary-300__trans-400: color-mix(in oklch, transparent, var(--primary-300) 40%);
+  --primary-300__trans-500: color-mix(in oklch, transparent, var(--primary-300) 50%);
+  --primary-300__trans-600: color-mix(in oklch, transparent, var(--primary-300) 60%);
+  --primary-300__trans-700: color-mix(in oklch, transparent, var(--primary-300) 70%);
+  --primary-300__trans-800: color-mix(in oklch, transparent, var(--primary-300) 80%);
+  --primary-300__trans-900: color-mix(in oklch, transparent, var(--primary-300) 90%);
+  --primary-400: color-mix(in oklch, var(--primary) 40%, black);
+  --primary-400__trans-100: color-mix(in oklch, transparent, var(--primary-400) 10%);
+  --primary-400__trans-200: color-mix(in oklch, transparent, var(--primary-400) 20%);
+  --primary-400__trans-300: color-mix(in oklch, transparent, var(--primary-400) 30%);
+  --primary-400__trans-400: color-mix(in oklch, transparent, var(--primary-400) 40%);
+  --primary-400__trans-500: color-mix(in oklch, transparent, var(--primary-400) 50%);
+  --primary-400__trans-600: color-mix(in oklch, transparent, var(--primary-400) 60%);
+  --primary-400__trans-700: color-mix(in oklch, transparent, var(--primary-400) 70%);
+  --primary-400__trans-800: color-mix(in oklch, transparent, var(--primary-400) 80%);
+  --primary-400__trans-900: color-mix(in oklch, transparent, var(--primary-400) 90%);
+  --primary-500: var(--primary);
+  --primary-500__trans-100: color-mix(in oklch, transparent, var(--primary-500) 10%);
+  --primary-500__trans-200: color-mix(in oklch, transparent, var(--primary-500) 20%);
+  --primary-500__trans-300: color-mix(in oklch, transparent, var(--primary-500) 30%);
+  --primary-500__trans-400: color-mix(in oklch, transparent, var(--primary-500) 40%);
+  --primary-500__trans-500: color-mix(in oklch, transparent, var(--primary-500) 50%);
+  --primary-500__trans-600: color-mix(in oklch, transparent, var(--primary-500) 60%);
+  --primary-500__trans-700: color-mix(in oklch, transparent, var(--primary-500) 70%);
+  --primary-500__trans-800: color-mix(in oklch, transparent, var(--primary-500) 80%);
+  --primary-500__trans-900: color-mix(in oklch, transparent, var(--primary-500) 90%);
+  --primary-600: color-mix(in oklch, var(--primary) 80%, white);
+  --primary-600__trans-100: color-mix(in oklch, transparent, var(--primary-600) 10%);
+  --primary-600__trans-200: color-mix(in oklch, transparent, var(--primary-600) 20%);
+  --primary-600__trans-300: color-mix(in oklch, transparent, var(--primary-600) 30%);
+  --primary-600__trans-400: color-mix(in oklch, transparent, var(--primary-600) 40%);
+  --primary-600__trans-500: color-mix(in oklch, transparent, var(--primary-600) 50%);
+  --primary-600__trans-600: color-mix(in oklch, transparent, var(--primary-600) 60%);
+  --primary-600__trans-700: color-mix(in oklch, transparent, var(--primary-600) 70%);
+  --primary-600__trans-800: color-mix(in oklch, transparent, var(--primary-600) 80%);
+  --primary-600__trans-900: color-mix(in oklch, transparent, var(--primary-600) 90%);
+  --primary-700: color-mix(in oklch, var(--primary) 60%, white);
+  --primary-700__trans-100: color-mix(in oklch, transparent, var(--primary-700) 10%);
+  --primary-700__trans-200: color-mix(in oklch, transparent, var(--primary-700) 20%);
+  --primary-700__trans-300: color-mix(in oklch, transparent, var(--primary-700) 30%);
+  --primary-700__trans-400: color-mix(in oklch, transparent, var(--primary-700) 40%);
+  --primary-700__trans-500: color-mix(in oklch, transparent, var(--primary-700) 50%);
+  --primary-700__trans-600: color-mix(in oklch, transparent, var(--primary-700) 60%);
+  --primary-700__trans-700: color-mix(in oklch, transparent, var(--primary-700) 70%);
+  --primary-700__trans-800: color-mix(in oklch, transparent, var(--primary-700) 80%);
+  --primary-700__trans-900: color-mix(in oklch, transparent, var(--primary-700) 90%);
+  --primary-800: color-mix(in oklch, var(--primary) 40%, white);
+  --primary-800__trans-100: color-mix(in oklch, transparent, var(--primary-800) 10%);
+  --primary-800__trans-200: color-mix(in oklch, transparent, var(--primary-800) 20%);
+  --primary-800__trans-300: color-mix(in oklch, transparent, var(--primary-800) 30%);
+  --primary-800__trans-400: color-mix(in oklch, transparent, var(--primary-800) 40%);
+  --primary-800__trans-500: color-mix(in oklch, transparent, var(--primary-800) 50%);
+  --primary-800__trans-600: color-mix(in oklch, transparent, var(--primary-800) 60%);
+  --primary-800__trans-700: color-mix(in oklch, transparent, var(--primary-800) 70%);
+  --primary-800__trans-800: color-mix(in oklch, transparent, var(--primary-800) 80%);
+  --primary-800__trans-900: color-mix(in oklch, transparent, var(--primary-800) 90%);
+  --primary-900: color-mix(in oklch, var(--primary) 20%, white);
+  --primary-900__trans-100: color-mix(in oklch, transparent, var(--primary-900) 10%);
+  --primary-900__trans-200: color-mix(in oklch, transparent, var(--primary-900) 20%);
+  --primary-900__trans-300: color-mix(in oklch, transparent, var(--primary-900) 30%);
+  --primary-900__trans-400: color-mix(in oklch, transparent, var(--primary-900) 40%);
+  --primary-900__trans-500: color-mix(in oklch, transparent, var(--primary-900) 50%);
+  --primary-900__trans-600: color-mix(in oklch, transparent, var(--primary-900) 60%);
+  --primary-900__trans-700: color-mix(in oklch, transparent, var(--primary-900) 70%);
+  --primary-900__trans-800: color-mix(in oklch, transparent, var(--primary-900) 80%);
+  --primary-900__trans-900: color-mix(in oklch, transparent, var(--primary-900) 90%);
+  --primary-base__trans-100: color-mix(in oklch, transparent, var(--primary) 10%);
+  --primary-base__trans-200: color-mix(in oklch, transparent, var(--primary) 20%);
+  --primary-base__trans-300: color-mix(in oklch, transparent, var(--primary) 30%);
+  --primary-base__trans-400: color-mix(in oklch, transparent, var(--primary) 40%);
+  --primary-base__trans-500: color-mix(in oklch, transparent, var(--primary) 50%);
+  --primary-base__trans-600: color-mix(in oklch, transparent, var(--primary) 60%);
+  --primary-base__trans-700: color-mix(in oklch, transparent, var(--primary) 70%);
+  --primary-base__trans-800: color-mix(in oklch, transparent, var(--primary) 80%);
+  --primary-base__trans-900: color-mix(in oklch, transparent, var(--primary) 90%);
+  --secondary-100: color-mix(in oklch, var(--secondary) 10%, black);
+  --secondary-100__trans-100: color-mix(in oklch, transparent, var(--secondary-100) 10%);
+  --secondary-100__trans-200: color-mix(in oklch, transparent, var(--secondary-100) 20%);
+  --secondary-100__trans-300: color-mix(in oklch, transparent, var(--secondary-100) 30%);
+  --secondary-100__trans-400: color-mix(in oklch, transparent, var(--secondary-100) 40%);
+  --secondary-100__trans-500: color-mix(in oklch, transparent, var(--secondary-100) 50%);
+  --secondary-100__trans-600: color-mix(in oklch, transparent, var(--secondary-100) 60%);
+  --secondary-100__trans-700: color-mix(in oklch, transparent, var(--secondary-100) 70%);
+  --secondary-100__trans-800: color-mix(in oklch, transparent, var(--secondary-100) 80%);
+  --secondary-100__trans-900: color-mix(in oklch, transparent, var(--secondary-100) 90%);
+  --secondary-200: color-mix(in oklch, var(--secondary) 20%, black);
+  --secondary-200__trans-100: color-mix(in oklch, transparent, var(--secondary-200) 10%);
+  --secondary-200__trans-200: color-mix(in oklch, transparent, var(--secondary-200) 20%);
+  --secondary-200__trans-300: color-mix(in oklch, transparent, var(--secondary-200) 30%);
+  --secondary-200__trans-400: color-mix(in oklch, transparent, var(--secondary-200) 40%);
+  --secondary-200__trans-500: color-mix(in oklch, transparent, var(--secondary-200) 50%);
+  --secondary-200__trans-600: color-mix(in oklch, transparent, var(--secondary-200) 60%);
+  --secondary-200__trans-700: color-mix(in oklch, transparent, var(--secondary-200) 70%);
+  --secondary-200__trans-800: color-mix(in oklch, transparent, var(--secondary-200) 80%);
+  --secondary-200__trans-900: color-mix(in oklch, transparent, var(--secondary-200) 90%);
+  --secondary-300: color-mix(in oklch, var(--secondary) 30%, black);
+  --secondary-300__trans-100: color-mix(in oklch, transparent, var(--secondary-300) 10%);
+  --secondary-300__trans-200: color-mix(in oklch, transparent, var(--secondary-300) 20%);
+  --secondary-300__trans-300: color-mix(in oklch, transparent, var(--secondary-300) 30%);
+  --secondary-300__trans-400: color-mix(in oklch, transparent, var(--secondary-300) 40%);
+  --secondary-300__trans-500: color-mix(in oklch, transparent, var(--secondary-300) 50%);
+  --secondary-300__trans-600: color-mix(in oklch, transparent, var(--secondary-300) 60%);
+  --secondary-300__trans-700: color-mix(in oklch, transparent, var(--secondary-300) 70%);
+  --secondary-300__trans-800: color-mix(in oklch, transparent, var(--secondary-300) 80%);
+  --secondary-300__trans-900: color-mix(in oklch, transparent, var(--secondary-300) 90%);
+  --secondary-400: color-mix(in oklch, var(--secondary) 40%, black);
+  --secondary-400__trans-100: color-mix(in oklch, transparent, var(--secondary-400) 10%);
+  --secondary-400__trans-200: color-mix(in oklch, transparent, var(--secondary-400) 20%);
+  --secondary-400__trans-300: color-mix(in oklch, transparent, var(--secondary-400) 30%);
+  --secondary-400__trans-400: color-mix(in oklch, transparent, var(--secondary-400) 40%);
+  --secondary-400__trans-500: color-mix(in oklch, transparent, var(--secondary-400) 50%);
+  --secondary-400__trans-600: color-mix(in oklch, transparent, var(--secondary-400) 60%);
+  --secondary-400__trans-700: color-mix(in oklch, transparent, var(--secondary-400) 70%);
+  --secondary-400__trans-800: color-mix(in oklch, transparent, var(--secondary-400) 80%);
+  --secondary-400__trans-900: color-mix(in oklch, transparent, var(--secondary-400) 90%);
+  --secondary-500: var(--secondary);
+  --secondary-500__trans-100: color-mix(in oklch, transparent, var(--secondary-500) 10%);
+  --secondary-500__trans-200: color-mix(in oklch, transparent, var(--secondary-500) 20%);
+  --secondary-500__trans-300: color-mix(in oklch, transparent, var(--secondary-500) 30%);
+  --secondary-500__trans-400: color-mix(in oklch, transparent, var(--secondary-500) 40%);
+  --secondary-500__trans-500: color-mix(in oklch, transparent, var(--secondary-500) 50%);
+  --secondary-500__trans-600: color-mix(in oklch, transparent, var(--secondary-500) 60%);
+  --secondary-500__trans-700: color-mix(in oklch, transparent, var(--secondary-500) 70%);
+  --secondary-500__trans-800: color-mix(in oklch, transparent, var(--secondary-500) 80%);
+  --secondary-500__trans-900: color-mix(in oklch, transparent, var(--secondary-500) 90%);
+  --secondary-600: color-mix(in oklch, var(--secondary) 80%, white);
+  --secondary-600__trans-100: color-mix(in oklch, transparent, var(--secondary-600) 10%);
+  --secondary-600__trans-200: color-mix(in oklch, transparent, var(--secondary-600) 20%);
+  --secondary-600__trans-300: color-mix(in oklch, transparent, var(--secondary-600) 30%);
+  --secondary-600__trans-400: color-mix(in oklch, transparent, var(--secondary-600) 40%);
+  --secondary-600__trans-500: color-mix(in oklch, transparent, var(--secondary-600) 50%);
+  --secondary-600__trans-600: color-mix(in oklch, transparent, var(--secondary-600) 60%);
+  --secondary-600__trans-700: color-mix(in oklch, transparent, var(--secondary-600) 70%);
+  --secondary-600__trans-800: color-mix(in oklch, transparent, var(--secondary-600) 80%);
+  --secondary-600__trans-900: color-mix(in oklch, transparent, var(--secondary-600) 90%);
+  --secondary-700: color-mix(in oklch, var(--secondary) 60%, white);
+  --secondary-700__trans-100: color-mix(in oklch, transparent, var(--secondary-700) 10%);
+  --secondary-700__trans-200: color-mix(in oklch, transparent, var(--secondary-700) 20%);
+  --secondary-700__trans-300: color-mix(in oklch, transparent, var(--secondary-700) 30%);
+  --secondary-700__trans-400: color-mix(in oklch, transparent, var(--secondary-700) 40%);
+  --secondary-700__trans-500: color-mix(in oklch, transparent, var(--secondary-700) 50%);
+  --secondary-700__trans-600: color-mix(in oklch, transparent, var(--secondary-700) 60%);
+  --secondary-700__trans-700: color-mix(in oklch, transparent, var(--secondary-700) 70%);
+  --secondary-700__trans-800: color-mix(in oklch, transparent, var(--secondary-700) 80%);
+  --secondary-700__trans-900: color-mix(in oklch, transparent, var(--secondary-700) 90%);
+  --secondary-800: color-mix(in oklch, var(--secondary) 40%, white);
+  --secondary-800__trans-100: color-mix(in oklch, transparent, var(--secondary-800) 10%);
+  --secondary-800__trans-200: color-mix(in oklch, transparent, var(--secondary-800) 20%);
+  --secondary-800__trans-300: color-mix(in oklch, transparent, var(--secondary-800) 30%);
+  --secondary-800__trans-400: color-mix(in oklch, transparent, var(--secondary-800) 40%);
+  --secondary-800__trans-500: color-mix(in oklch, transparent, var(--secondary-800) 50%);
+  --secondary-800__trans-600: color-mix(in oklch, transparent, var(--secondary-800) 60%);
+  --secondary-800__trans-700: color-mix(in oklch, transparent, var(--secondary-800) 70%);
+  --secondary-800__trans-800: color-mix(in oklch, transparent, var(--secondary-800) 80%);
+  --secondary-800__trans-900: color-mix(in oklch, transparent, var(--secondary-800) 90%);
+  --secondary-900: color-mix(in oklch, var(--secondary) 20%, white);
+  --secondary-900__trans-100: color-mix(in oklch, transparent, var(--secondary-900) 10%);
+  --secondary-900__trans-200: color-mix(in oklch, transparent, var(--secondary-900) 20%);
+  --secondary-900__trans-300: color-mix(in oklch, transparent, var(--secondary-900) 30%);
+  --secondary-900__trans-400: color-mix(in oklch, transparent, var(--secondary-900) 40%);
+  --secondary-900__trans-500: color-mix(in oklch, transparent, var(--secondary-900) 50%);
+  --secondary-900__trans-600: color-mix(in oklch, transparent, var(--secondary-900) 60%);
+  --secondary-900__trans-700: color-mix(in oklch, transparent, var(--secondary-900) 70%);
+  --secondary-900__trans-800: color-mix(in oklch, transparent, var(--secondary-900) 80%);
+  --secondary-900__trans-900: color-mix(in oklch, transparent, var(--secondary-900) 90%);
+  --secondary-base__trans-100: color-mix(in oklch, transparent, var(--secondary) 10%);
+  --secondary-base__trans-200: color-mix(in oklch, transparent, var(--secondary) 20%);
+  --secondary-base__trans-300: color-mix(in oklch, transparent, var(--secondary) 30%);
+  --secondary-base__trans-400: color-mix(in oklch, transparent, var(--secondary) 40%);
+  --secondary-base__trans-500: color-mix(in oklch, transparent, var(--secondary) 50%);
+  --secondary-base__trans-600: color-mix(in oklch, transparent, var(--secondary) 60%);
+  --secondary-base__trans-700: color-mix(in oklch, transparent, var(--secondary) 70%);
+  --secondary-base__trans-800: color-mix(in oklch, transparent, var(--secondary) 80%);
+  --secondary-base__trans-900: color-mix(in oklch, transparent, var(--secondary) 90%);
+  --tertiary-100: color-mix(in oklch, var(--tertiary) 10%, black);
+  --tertiary-100__trans-100: color-mix(in oklch, transparent, var(--tertiary-100) 10%);
+  --tertiary-100__trans-200: color-mix(in oklch, transparent, var(--tertiary-100) 20%);
+  --tertiary-100__trans-300: color-mix(in oklch, transparent, var(--tertiary-100) 30%);
+  --tertiary-100__trans-400: color-mix(in oklch, transparent, var(--tertiary-100) 40%);
+  --tertiary-100__trans-500: color-mix(in oklch, transparent, var(--tertiary-100) 50%);
+  --tertiary-100__trans-600: color-mix(in oklch, transparent, var(--tertiary-100) 60%);
+  --tertiary-100__trans-700: color-mix(in oklch, transparent, var(--tertiary-100) 70%);
+  --tertiary-100__trans-800: color-mix(in oklch, transparent, var(--tertiary-100) 80%);
+  --tertiary-100__trans-900: color-mix(in oklch, transparent, var(--tertiary-100) 90%);
+  --tertiary-200: color-mix(in oklch, var(--tertiary) 20%, black);
+  --tertiary-200__trans-100: color-mix(in oklch, transparent, var(--tertiary-200) 10%);
+  --tertiary-200__trans-200: color-mix(in oklch, transparent, var(--tertiary-200) 20%);
+  --tertiary-200__trans-300: color-mix(in oklch, transparent, var(--tertiary-200) 30%);
+  --tertiary-200__trans-400: color-mix(in oklch, transparent, var(--tertiary-200) 40%);
+  --tertiary-200__trans-500: color-mix(in oklch, transparent, var(--tertiary-200) 50%);
+  --tertiary-200__trans-600: color-mix(in oklch, transparent, var(--tertiary-200) 60%);
+  --tertiary-200__trans-700: color-mix(in oklch, transparent, var(--tertiary-200) 70%);
+  --tertiary-200__trans-800: color-mix(in oklch, transparent, var(--tertiary-200) 80%);
+  --tertiary-200__trans-900: color-mix(in oklch, transparent, var(--tertiary-200) 90%);
+  --tertiary-300: color-mix(in oklch, var(--tertiary) 30%, black);
+  --tertiary-300__trans-100: color-mix(in oklch, transparent, var(--tertiary-300) 10%);
+  --tertiary-300__trans-200: color-mix(in oklch, transparent, var(--tertiary-300) 20%);
+  --tertiary-300__trans-300: color-mix(in oklch, transparent, var(--tertiary-300) 30%);
+  --tertiary-300__trans-400: color-mix(in oklch, transparent, var(--tertiary-300) 40%);
+  --tertiary-300__trans-500: color-mix(in oklch, transparent, var(--tertiary-300) 50%);
+  --tertiary-300__trans-600: color-mix(in oklch, transparent, var(--tertiary-300) 60%);
+  --tertiary-300__trans-700: color-mix(in oklch, transparent, var(--tertiary-300) 70%);
+  --tertiary-300__trans-800: color-mix(in oklch, transparent, var(--tertiary-300) 80%);
+  --tertiary-300__trans-900: color-mix(in oklch, transparent, var(--tertiary-300) 90%);
+  --tertiary-400: color-mix(in oklch, var(--tertiary) 40%, black);
+  --tertiary-400__trans-100: color-mix(in oklch, transparent, var(--tertiary-400) 10%);
+  --tertiary-400__trans-200: color-mix(in oklch, transparent, var(--tertiary-400) 20%);
+  --tertiary-400__trans-300: color-mix(in oklch, transparent, var(--tertiary-400) 30%);
+  --tertiary-400__trans-400: color-mix(in oklch, transparent, var(--tertiary-400) 40%);
+  --tertiary-400__trans-500: color-mix(in oklch, transparent, var(--tertiary-400) 50%);
+  --tertiary-400__trans-600: color-mix(in oklch, transparent, var(--tertiary-400) 60%);
+  --tertiary-400__trans-700: color-mix(in oklch, transparent, var(--tertiary-400) 70%);
+  --tertiary-400__trans-800: color-mix(in oklch, transparent, var(--tertiary-400) 80%);
+  --tertiary-400__trans-900: color-mix(in oklch, transparent, var(--tertiary-400) 90%);
+  --tertiary-500: var(--tertiary);
+  --tertiary-500__trans-100: color-mix(in oklch, transparent, var(--tertiary-500) 10%);
+  --tertiary-500__trans-200: color-mix(in oklch, transparent, var(--tertiary-500) 20%);
+  --tertiary-500__trans-300: color-mix(in oklch, transparent, var(--tertiary-500) 30%);
+  --tertiary-500__trans-400: color-mix(in oklch, transparent, var(--tertiary-500) 40%);
+  --tertiary-500__trans-500: color-mix(in oklch, transparent, var(--tertiary-500) 50%);
+  --tertiary-500__trans-600: color-mix(in oklch, transparent, var(--tertiary-500) 60%);
+  --tertiary-500__trans-700: color-mix(in oklch, transparent, var(--tertiary-500) 70%);
+  --tertiary-500__trans-800: color-mix(in oklch, transparent, var(--tertiary-500) 80%);
+  --tertiary-500__trans-900: color-mix(in oklch, transparent, var(--tertiary-500) 90%);
+  --tertiary-600: color-mix(in oklch, var(--tertiary) 80%, white);
+  --tertiary-600__trans-100: color-mix(in oklch, transparent, var(--tertiary-600) 10%);
+  --tertiary-600__trans-200: color-mix(in oklch, transparent, var(--tertiary-600) 20%);
+  --tertiary-600__trans-300: color-mix(in oklch, transparent, var(--tertiary-600) 30%);
+  --tertiary-600__trans-400: color-mix(in oklch, transparent, var(--tertiary-600) 40%);
+  --tertiary-600__trans-500: color-mix(in oklch, transparent, var(--tertiary-600) 50%);
+  --tertiary-600__trans-600: color-mix(in oklch, transparent, var(--tertiary-600) 60%);
+  --tertiary-600__trans-700: color-mix(in oklch, transparent, var(--tertiary-600) 70%);
+  --tertiary-600__trans-800: color-mix(in oklch, transparent, var(--tertiary-600) 80%);
+  --tertiary-600__trans-900: color-mix(in oklch, transparent, var(--tertiary-600) 90%);
+  --tertiary-700: color-mix(in oklch, var(--tertiary) 60%, white);
+  --tertiary-700__trans-100: color-mix(in oklch, transparent, var(--tertiary-700) 10%);
+  --tertiary-700__trans-200: color-mix(in oklch, transparent, var(--tertiary-700) 20%);
+  --tertiary-700__trans-300: color-mix(in oklch, transparent, var(--tertiary-700) 30%);
+  --tertiary-700__trans-400: color-mix(in oklch, transparent, var(--tertiary-700) 40%);
+  --tertiary-700__trans-500: color-mix(in oklch, transparent, var(--tertiary-700) 50%);
+  --tertiary-700__trans-600: color-mix(in oklch, transparent, var(--tertiary-700) 60%);
+  --tertiary-700__trans-700: color-mix(in oklch, transparent, var(--tertiary-700) 70%);
+  --tertiary-700__trans-800: color-mix(in oklch, transparent, var(--tertiary-700) 80%);
+  --tertiary-700__trans-900: color-mix(in oklch, transparent, var(--tertiary-700) 90%);
+  --tertiary-800: color-mix(in oklch, var(--tertiary) 40%, white);
+  --tertiary-800__trans-100: color-mix(in oklch, transparent, var(--tertiary-800) 10%);
+  --tertiary-800__trans-200: color-mix(in oklch, transparent, var(--tertiary-800) 20%);
+  --tertiary-800__trans-300: color-mix(in oklch, transparent, var(--tertiary-800) 30%);
+  --tertiary-800__trans-400: color-mix(in oklch, transparent, var(--tertiary-800) 40%);
+  --tertiary-800__trans-500: color-mix(in oklch, transparent, var(--tertiary-800) 50%);
+  --tertiary-800__trans-600: color-mix(in oklch, transparent, var(--tertiary-800) 60%);
+  --tertiary-800__trans-700: color-mix(in oklch, transparent, var(--tertiary-800) 70%);
+  --tertiary-800__trans-800: color-mix(in oklch, transparent, var(--tertiary-800) 80%);
+  --tertiary-800__trans-900: color-mix(in oklch, transparent, var(--tertiary-800) 90%);
+  --tertiary-900: color-mix(in oklch, var(--tertiary) 20%, white);
+  --tertiary-900__trans-100: color-mix(in oklch, transparent, var(--tertiary-900) 10%);
+  --tertiary-900__trans-200: color-mix(in oklch, transparent, var(--tertiary-900) 20%);
+  --tertiary-900__trans-300: color-mix(in oklch, transparent, var(--tertiary-900) 30%);
+  --tertiary-900__trans-400: color-mix(in oklch, transparent, var(--tertiary-900) 40%);
+  --tertiary-900__trans-500: color-mix(in oklch, transparent, var(--tertiary-900) 50%);
+  --tertiary-900__trans-600: color-mix(in oklch, transparent, var(--tertiary-900) 60%);
+  --tertiary-900__trans-700: color-mix(in oklch, transparent, var(--tertiary-900) 70%);
+  --tertiary-900__trans-800: color-mix(in oklch, transparent, var(--tertiary-900) 80%);
+  --tertiary-900__trans-900: color-mix(in oklch, transparent, var(--tertiary-900) 90%);
+  --tertiary-base__trans-100: color-mix(in oklch, transparent, var(--tertiary) 10%);
+  --tertiary-base__trans-200: color-mix(in oklch, transparent, var(--tertiary) 20%);
+  --tertiary-base__trans-300: color-mix(in oklch, transparent, var(--tertiary) 30%);
+  --tertiary-base__trans-400: color-mix(in oklch, transparent, var(--tertiary) 40%);
+  --tertiary-base__trans-500: color-mix(in oklch, transparent, var(--tertiary) 50%);
+  --tertiary-base__trans-600: color-mix(in oklch, transparent, var(--tertiary) 60%);
+  --tertiary-base__trans-700: color-mix(in oklch, transparent, var(--tertiary) 70%);
+  --tertiary-base__trans-800: color-mix(in oklch, transparent, var(--tertiary) 80%);
+  --tertiary-base__trans-900: color-mix(in oklch, transparent, var(--tertiary) 90%);
+  --surface-100: color-mix(in oklch, var(--surface) 10%, black);
+  --surface-100__trans-100: color-mix(in oklch, transparent, var(--surface-100) 10%);
+  --surface-100__trans-200: color-mix(in oklch, transparent, var(--surface-100) 20%);
+  --surface-100__trans-300: color-mix(in oklch, transparent, var(--surface-100) 30%);
+  --surface-100__trans-400: color-mix(in oklch, transparent, var(--surface-100) 40%);
+  --surface-100__trans-500: color-mix(in oklch, transparent, var(--surface-100) 50%);
+  --surface-100__trans-600: color-mix(in oklch, transparent, var(--surface-100) 60%);
+  --surface-100__trans-700: color-mix(in oklch, transparent, var(--surface-100) 70%);
+  --surface-100__trans-800: color-mix(in oklch, transparent, var(--surface-100) 80%);
+  --surface-100__trans-900: color-mix(in oklch, transparent, var(--surface-100) 90%);
+  --surface-200: color-mix(in oklch, var(--surface) 20%, black);
+  --surface-200__trans-100: color-mix(in oklch, transparent, var(--surface-200) 10%);
+  --surface-200__trans-200: color-mix(in oklch, transparent, var(--surface-200) 20%);
+  --surface-200__trans-300: color-mix(in oklch, transparent, var(--surface-200) 30%);
+  --surface-200__trans-400: color-mix(in oklch, transparent, var(--surface-200) 40%);
+  --surface-200__trans-500: color-mix(in oklch, transparent, var(--surface-200) 50%);
+  --surface-200__trans-600: color-mix(in oklch, transparent, var(--surface-200) 60%);
+  --surface-200__trans-700: color-mix(in oklch, transparent, var(--surface-200) 70%);
+  --surface-200__trans-800: color-mix(in oklch, transparent, var(--surface-200) 80%);
+  --surface-200__trans-900: color-mix(in oklch, transparent, var(--surface-200) 90%);
+  --surface-300: color-mix(in oklch, var(--surface) 30%, black);
+  --surface-300__trans-100: color-mix(in oklch, transparent, var(--surface-300) 10%);
+  --surface-300__trans-200: color-mix(in oklch, transparent, var(--surface-300) 20%);
+  --surface-300__trans-300: color-mix(in oklch, transparent, var(--surface-300) 30%);
+  --surface-300__trans-400: color-mix(in oklch, transparent, var(--surface-300) 40%);
+  --surface-300__trans-500: color-mix(in oklch, transparent, var(--surface-300) 50%);
+  --surface-300__trans-600: color-mix(in oklch, transparent, var(--surface-300) 60%);
+  --surface-300__trans-700: color-mix(in oklch, transparent, var(--surface-300) 70%);
+  --surface-300__trans-800: color-mix(in oklch, transparent, var(--surface-300) 80%);
+  --surface-300__trans-900: color-mix(in oklch, transparent, var(--surface-300) 90%);
+  --surface-400: color-mix(in oklch, var(--surface) 40%, black);
+  --surface-400__trans-100: color-mix(in oklch, transparent, var(--surface-400) 10%);
+  --surface-400__trans-200: color-mix(in oklch, transparent, var(--surface-400) 20%);
+  --surface-400__trans-300: color-mix(in oklch, transparent, var(--surface-400) 30%);
+  --surface-400__trans-400: color-mix(in oklch, transparent, var(--surface-400) 40%);
+  --surface-400__trans-500: color-mix(in oklch, transparent, var(--surface-400) 50%);
+  --surface-400__trans-600: color-mix(in oklch, transparent, var(--surface-400) 60%);
+  --surface-400__trans-700: color-mix(in oklch, transparent, var(--surface-400) 70%);
+  --surface-400__trans-800: color-mix(in oklch, transparent, var(--surface-400) 80%);
+  --surface-400__trans-900: color-mix(in oklch, transparent, var(--surface-400) 90%);
+  --surface-500: var(--surface);
+  --surface-500__trans-100: color-mix(in oklch, transparent, var(--surface-500) 10%);
+  --surface-500__trans-200: color-mix(in oklch, transparent, var(--surface-500) 20%);
+  --surface-500__trans-300: color-mix(in oklch, transparent, var(--surface-500) 30%);
+  --surface-500__trans-400: color-mix(in oklch, transparent, var(--surface-500) 40%);
+  --surface-500__trans-500: color-mix(in oklch, transparent, var(--surface-500) 50%);
+  --surface-500__trans-600: color-mix(in oklch, transparent, var(--surface-500) 60%);
+  --surface-500__trans-700: color-mix(in oklch, transparent, var(--surface-500) 70%);
+  --surface-500__trans-800: color-mix(in oklch, transparent, var(--surface-500) 80%);
+  --surface-500__trans-900: color-mix(in oklch, transparent, var(--surface-500) 90%);
+  --surface-600: color-mix(in oklch, var(--surface) 80%, white);
+  --surface-600__trans-100: color-mix(in oklch, transparent, var(--surface-600) 10%);
+  --surface-600__trans-200: color-mix(in oklch, transparent, var(--surface-600) 20%);
+  --surface-600__trans-300: color-mix(in oklch, transparent, var(--surface-600) 30%);
+  --surface-600__trans-400: color-mix(in oklch, transparent, var(--surface-600) 40%);
+  --surface-600__trans-500: color-mix(in oklch, transparent, var(--surface-600) 50%);
+  --surface-600__trans-600: color-mix(in oklch, transparent, var(--surface-600) 60%);
+  --surface-600__trans-700: color-mix(in oklch, transparent, var(--surface-600) 70%);
+  --surface-600__trans-800: color-mix(in oklch, transparent, var(--surface-600) 80%);
+  --surface-600__trans-900: color-mix(in oklch, transparent, var(--surface-600) 90%);
+  --surface-700: color-mix(in oklch, var(--surface) 60%, white);
+  --surface-700__trans-100: color-mix(in oklch, transparent, var(--surface-700) 10%);
+  --surface-700__trans-200: color-mix(in oklch, transparent, var(--surface-700) 20%);
+  --surface-700__trans-300: color-mix(in oklch, transparent, var(--surface-700) 30%);
+  --surface-700__trans-400: color-mix(in oklch, transparent, var(--surface-700) 40%);
+  --surface-700__trans-500: color-mix(in oklch, transparent, var(--surface-700) 50%);
+  --surface-700__trans-600: color-mix(in oklch, transparent, var(--surface-700) 60%);
+  --surface-700__trans-700: color-mix(in oklch, transparent, var(--surface-700) 70%);
+  --surface-700__trans-800: color-mix(in oklch, transparent, var(--surface-700) 80%);
+  --surface-700__trans-900: color-mix(in oklch, transparent, var(--surface-700) 90%);
+  --surface-800: color-mix(in oklch, var(--surface) 40%, white);
+  --surface-800__trans-100: color-mix(in oklch, transparent, var(--surface-800) 10%);
+  --surface-800__trans-200: color-mix(in oklch, transparent, var(--surface-800) 20%);
+  --surface-800__trans-300: color-mix(in oklch, transparent, var(--surface-800) 30%);
+  --surface-800__trans-400: color-mix(in oklch, transparent, var(--surface-800) 40%);
+  --surface-800__trans-500: color-mix(in oklch, transparent, var(--surface-800) 50%);
+  --surface-800__trans-600: color-mix(in oklch, transparent, var(--surface-800) 60%);
+  --surface-800__trans-700: color-mix(in oklch, transparent, var(--surface-800) 70%);
+  --surface-800__trans-800: color-mix(in oklch, transparent, var(--surface-800) 80%);
+  --surface-800__trans-900: color-mix(in oklch, transparent, var(--surface-800) 90%);
+  --surface-900: color-mix(in oklch, var(--surface) 20%, white);
+  --surface-900__trans-100: color-mix(in oklch, transparent, var(--surface-900) 10%);
+  --surface-900__trans-200: color-mix(in oklch, transparent, var(--surface-900) 20%);
+  --surface-900__trans-300: color-mix(in oklch, transparent, var(--surface-900) 30%);
+  --surface-900__trans-400: color-mix(in oklch, transparent, var(--surface-900) 40%);
+  --surface-900__trans-500: color-mix(in oklch, transparent, var(--surface-900) 50%);
+  --surface-900__trans-600: color-mix(in oklch, transparent, var(--surface-900) 60%);
+  --surface-900__trans-700: color-mix(in oklch, transparent, var(--surface-900) 70%);
+  --surface-900__trans-800: color-mix(in oklch, transparent, var(--surface-900) 80%);
+  --surface-900__trans-900: color-mix(in oklch, transparent, var(--surface-900) 90%);
+  --surface-base__trans-100: color-mix(in oklch, transparent, var(--surface) 10%);
+  --surface-base__trans-200: color-mix(in oklch, transparent, var(--surface) 20%);
+  --surface-base__trans-300: color-mix(in oklch, transparent, var(--surface) 30%);
+  --surface-base__trans-400: color-mix(in oklch, transparent, var(--surface) 40%);
+  --surface-base__trans-500: color-mix(in oklch, transparent, var(--surface) 50%);
+  --surface-base__trans-600: color-mix(in oklch, transparent, var(--surface) 60%);
+  --surface-base__trans-700: color-mix(in oklch, transparent, var(--surface) 70%);
+  --surface-base__trans-800: color-mix(in oklch, transparent, var(--surface) 80%);
+  --surface-base__trans-900: color-mix(in oklch, transparent, var(--surface) 90%);
+  /* =====
+    TYPOGRAPHY
+    =====*/
+  /* Font sizes */
+  --fs-h1: clamp(2.206rem, 1.165vw + 1.833rem, 3.4247rem);
+  --fs-h2: clamp(2.207rem, 1.164vw + 1.834rem, 3.4247rem);
+  --fs-h3: clamp(2.207rem, 0.651vw + 1.999rem, 2.8868rem);
+  --fs-h4: clamp(1.4247rem, 0.818vw + 1.163rem, 2.2806rem);
+  --fs-h5: clamp(1.2656rem, 0.512vw + 1.102rem, 1.801rem);
+  --fs-h6: clamp(1.1125rem, 0.467vw + 0.963rem, 1.6013rem);
+  --fs-links: clamp(1rem, 0.215vw + 1.306rem, 1.6rem);
+  --fs-p: clamp(1rem, 0.299vw + 0.904rem, 1.3125rem);
+  /* Letter Spacing */
+  --ls-sm: 0.15rem;
+  --ls-md: 0.25rem;
+  --ls-lg: 0.48rem;
+  --ls-xl: 0.5rem;
+  /* Line heights */
+  --lh-p: clamp(1.3rem, 0.956vw + 0.694rem, 2rem);
+  --lh-headings: clamp(2rem, 1.912vw + 1.388rem, 4rem);
+  /* Fonts */
+  --ff-body: "Montserrat", sans-serif;
+  --ff-headings: "Montserrat", sans-serif;
+  /* Weights -- You will want to remove some of these utilities based on what font setup your project is using */
+  --fw-ultrathin: 100;
+  --fw-thin: 200;
+  --fw-light: 300;
+  --fw-regular: 400;
+  --fw-medium: 500;
+  --fw-bold: 600;
+  --fw-semibold: 700;
+  --fw-ultrabold: 800;
+  --fw-black: 900;
+  /* =====
+  SPACING AND LAYOUT
+  =====*/
+  /* General Spacer Tokens */
+  --sp-50: 0.5rem;
+  --sp-100: 1rem;
+  --sp-150: 1.5rem;
+  --sp-200: 2rem;
+  --sp-250: 2.5rem;
+  --sp-300: 3rem;
+  --sp-350: 3.5rem;
+  --sp-400: 4rem;
+  --sp-450: 4.5rem;
+  --sp-500: 5rem;
+  --sp-550: 5.5rem;
+  --sp-600: 6rem;
+  --sp-650: 6.5rem;
+  /* Section Padding */
+  --section-padding-xs: clamp(0.5rem, 0.478vw + 0.347rem, 1rem);
+  --section-padding-sm: clamp(1rem, 0.956vw + 0.694rem, 2rem);
+  --section-padding-md: clamp(2rem, 1.912vw + 1.388rem, 4rem);
+  --section-padding-lg: clamp(2.5rem, 2.39vw + 1.735rem, 5rem);
+  --section-padding-xl: clamp(6rem, -2.868vw + 6.918rem, 6rem);
+  /* Gaps */
+  --gap-sm: clamp(0.5rem, 0.478vw + 0.347rem, 1rem);
+  --gap-md: clamp(1.5rem, 0.478vw + 1.347rem, 2rem);
+  --gap-lg: clamp(1.5rem, 1.912vw + 0.888rem, 3.5rem);
+  --gap-xl: clamp(2rem, 1.912vw + 1.388rem, 4rem);
+  --card-gap: var(--gap-md);
+  --grid-gap: var(--gap-md);
+  --content-gap: var(--gap-md);
+  --container-gap: var(--gap-md);
+  /* Grid templates */
+  --grid-2: repeat(auto-fit, minmax(min(500px, 100%), 2fr));
+  --grid-3: repeat(auto-fit, minmax(min(333px, 100%), 3fr));
+  --grid-4: repeat(auto-fit, minmax(min(250px, 100%), 4fr));
+  --grid-5: repeat(auto-fit, minmax(min(200px, 100%), 5fr));
+  /* Border Radius  */
+  --site-radius: var(--radius-md);
+  --radius-sm: var(--sp-50);
+  --radius-md: var(--sp-100);
+  --radius-lg: var(--sp-200);
+  --radius-xl: var(--sp-400);
+  --radius-circle: 2000%;
+  /* Widths */
+  --width-250: 25%;
+  --width-500: 50%;
+  --width-700: 75%;
+  /* Site Widths */
+  --wide-site-width: 90em;
+  --standard-site-width: 72em;
+  --narrow-site-width: 55rem;
+  /* ===
+  SITE SETTINGS
+  ===*/
+  /* Globals */
+  --site-text-width: 75ch;
+  /* site focus style */
+  --site-focus-style: var(--site-focus-color), var(--site-focus-thickness),
+    var(--site-focus-line);
+  --site-focus-thickness: 0.3125rem;
+  --site-focus-line: solid;
+  --site-focus-color: var(--primary-500);
+  --site-focus-radius: var(--site-radius);
+  --selection-bg-color: var(--primary-400__trans-700);
+  --selection-text-color: var(--white);
+  /* Scrollbar variables */
+  --scrollbar-color: var(--primary-500);
+  --scrollbar-track-color: var(--site-color);
+  --scrollbar-size: 0.9rem;
+  --scrollbar-border-radius: var(--radius-md);
+  /*===
+  COMPONENT FRAMEWORK 
+  ===*/
+  /* Buttons */
+  /* Base button variables */
+  --btn-padding__inline: var(--sp-100);
+  --btn-padding__block: var(--sp-200);
+  --btn-padding: var(--btn-padding__inline) var(--btn-padding__block);
+  --btn-radius: var(--site-radius);
+  --btn-font-weight: var(--fw-bold);
+  --btn-animation: background-color 0.3s ease-in, color 0.3s ease-in;
+  --btn-hover-radius: var(--radius-lg);
+  /* Primary Button Styles */
+  --primary-btn__bg: var(--primary-bg__mid);
+  --primary-btn__color: var(--white);
+  --primary-btn__font-weight: var(--btn-font-weight);
+  --primary-btn__padding: var(--btn-padding);
+  --primary-btn__radius: var(--btn-radius);
+  --primary-btn__animation: var(--btn-animation);
+  --primary-btn__hover-bg: var(--primary-bg__dark);
+  --primary-btn__hover-color: var(--white);
+  --primary-btn__hover-border-radius: var(--btn-hover-radius);
+  /* Seccondary Button Styles */
+  --secondary-btn__bg: var(--secondary-bg__mid);
+  --secondary-btn__color: var(--white);
+  --secondary-btn__font-weight: var(--btn-font-weight);
+  --secondary-button__padding: var(--btn-padding);
+  --secondary-btn__radius: var(--btn-radius);
+  --secondary-btn__animation: var(--btn-animation);
+  --secondary-btn__hover-bg: var(--secondary-bg__dark);
+  --secondary-btn__hover-color: var(--white);
+  --secondary-btn__hover-border-radius: var(--btn-hover-radius);
+  /* Tertiary Button Styles */
+  --tertiary-btn__bg: var(--tertiary-bg__mid);
+  --tertiary-btn__color: var(--white);
+  --tertiary-btn__font-weight: var(--btn-font-weight);
+  --tertiary-button__padding: var(--btn-padding);
+  --tertiary-btn__radius: var(--btn-radius);
+  --tertiary-btn__animation: var(--btn-animation);
+  --tertiary-btn__hover-bg: var(--tertiary-bg__dark);
+  --tertiary-btn__hover-color: var(--white);
+  --tertiary-btn__hover-border-radius: var(--btn-hover-radius);
+  /* Cards */
+  --card__padding-block: var(--sp-200);
+  --card__padding-inline: var(--sp-150);
+  --card__padding: var(--card__padding-inline) var(--card__padding-block);
+  --card-radius: var(--radius-md);
+  --card__gap: calc(var(--gap-md) / 2);
+  --card__heading-font-size: var(--fs-h4);
+  --card-body-font-size: var(--fs-p);
+  /* Primary Card styles */
+  --primary-card__bg: var(--primary-bg__mid);
+  --primary-card__color: var(--white);
+  --primary-card__heading-font-size: var(--card__heading-font-size);
+  --primary-card__body-font-size: var(--card__body-font-size);
+  --primary-card__padding: var(--card__padding);
+  --primary-card__radius: var(--card-radius);
+  --primary-card__gap: var(--card__gap);
+  /* Seccondary Card styles */
+  --secondary-card__bg: var(--secondary-bg__mid);
+  --secondary-card__color: var(--white);
+  --secondary-card__heading-font-size: var(--card__heading-font-size);
+  --secondary-card__body-font-size: var(--card__body-font-size);
+  --secondary-card__padding: var(--card__padding);
+  --secondary-card__radius: var(--card-radius);
+  --secondary-card__gap: var(--card__gap);
+  /* Tertiary Card styles */
+  --tertiary-card__bg: var(--tertiary-bg__mid);
+  --tertiary-card__color: var(--white);
+  --tertiary-card__heading-font-size: var(--card__heading-font-size);
+  --tertiary-card__body-font-size: var(--card__body-font-size);
+  --tertiary-card__padding: var(--card__padding);
+  --tertiary-card__radius: var(--card-radius);
+  --tertiary-card__gap: var(--card__gap);
+  /* Forms */
+  /* Base variables */
+  --input-padding__inline: var(--sp-150);
+  --input-padding__block: var(--sp-200);
+  --input-padding: var(--input-padding__inline) var(--input-padding__block);
+  --input-font-size: calc(var(--fs-links) / 1.5);
+  --input-radius: var(--radius-md);
+  --input-radius__focus: var(--radius-lg);
+  --input-transition: border-radius 0.3s ease-in;
+  --input-focus-line: 3px solid var(--secondary-base);
+  /* Primary Input Styles */
+  --primary-input__bg: var(--primary-900);
+  --primary-input__color: var(--surface-400);
+  --primary-input__padding: var(--input-padding);
+  --primary-input__font-size: var(--input-font-size);
+  --primary-input__radius: var(--input-radius);
+  --primary-input__focus-ring-color: var(--primary-500);
+  --primary-input__focus-ring-thickness: var(--site-focus-thickness);
+  --primary-input__focus-ring-style: var(--site-focus-line);
+  --primary-input__focus-ring: var(--primary-input__focus-ring-color),
+    var(--primary-input__focus-ring-thickness),
+    var(--primary-input__focus-ring-style);
+  --primary-input__radius-focus: var(--input-radius__focus);
+  --primary-input__transition: var(--input-transition);
+  /* Seccondary Input Styles */
+  --secondary-input__bg: var(--secondary-900);
+  --secondary-input__color: var(--surface-400);
+  --secondary-input__padding: var(--input-padding);
+  --secondary-input__font-size: var(--input-font-size);
+  --secondary-input__radius: var(--input-radius);
+  --secondary-input__radius-focus: var(--input-radius__focus);
+  --secondary-input__focus-ring-color: var(--secondary-500);
+  --secondary-input__focus-ring-thickness: var(--site-focus-thickness);
+  --secondary-input__focus-ring-style: var(--site-focus-line);
+  --secondary-input__focus-ring: var(--secondary-input__focus-ring-color),
+    var(--secondary-input__focus-ring-thickness),
+    var(--secondary-input__focus-ring-style);
+  --secondary-input__transition: var(--input-transition);
+  /* Tertiary Input Styles */
+  --tertiary-input__bg: var(--tertiary-900);
+  --tertiary-input__color: var(--surface-400);
+  --tertiary-input__padding: var(--input-padding);
+  --tertiary-input__font-size: var(--input-font-size);
+  --tertiary-input__radius: var(--input-radius);
+  --tertiary-input__radius-focus: var(--input-radius__focus);
+  --tertiary-input__focus-ring-color: var(--tertiary-500);
+  --tertiary-input__focus-ring-thickness: var(--site-focus-thickness);
+  --tertiary-input__focus-ring-style: var(--site-focus-line);
+  --tertiary-input__focus-ring: var(--tertiary-input__focus-ring-color),
+    var(--tertiary-input__focus-ring-thickness),
+    var(--tertiary-input__focus-ring-style);
+  --tertiary-input__transition: var(--input-transition);
+  /* Pills and tags */
+  /* Base Variables */
+  --pill__bg: var(--white);
+  --pill__color: var(--black);
+  --pill__font-weight: var(--fw-700);
+  --pill__letter-spacing: var(--ls-sm);
+  --pill__padding-block: var(--sp-50);
+  --pill__padding-inline: var(--sp-100);
+  --pill__padding: var(--pill__padding-block) var(--pill__padding-inline);
+  --pill__radius: var(--radius-sm);
+  /* Primary Pill Styles */
+  --primary-pill__bg: var(--primary-900);
+  --primary-pill__color: var(--primary-400);
+  --primary-pill__font-weight: var(--fw-700);
+  --primary-pill__letter-spacing: var(--ls-sm);
+  --primary-pill__padding-block: var(--sp-50);
+  --primary-pill__padding-inline: var(--sp-100);
+  --primary-pill__padding: var(--primary-pill__padding-block) var(--primary-pill__padding-inline);
+  --primary-pill__radius: var(--radius-sm);
+  /* Secondary Pill Styles */
+  --secondary-pill__bg: var(--secondary-900);
+  --secondary-pill__color: var(--secondary-400);
+  --secondary-pill__font-weight: var(--fw-700);
+  --secondary-pill__letter-spacing: var(--ls-sm);
+  --secondary-pill__padding-block: var(--sp-50);
+  --secondary-pill__padding-inline: var(--sp-100);
+  --secondary-pill__padding: var(--secondary-pill__padding-block) var(--secondary-pill__padding-inline);
+  --secondary-pill__radius: var(--radius-sm);
+  /* Tertiary Pill Styles */
+  --tertiary-pill__bg: var(--tertiary-900);
+  --tertiary-pill__color: var(--tertiary-400);
+  --tertiary-pill__font-weight: var(--fw-700);
+  --tertiary-pill__letter-spacing: var(--ls-sm);
+  --tertiary-pill__padding-block: var(--sp-50);
+  --tertiary-pill__padding-inline: var(--sp-100);
+  --tertiary-pill__padding: var(--tertiary-pill__padding-block) var(--tertiary-pill__padding-inline);
+  --tertiary-pill__radius: var(--radius-sm);
+}/*# sourceMappingURL=variables.css.map */

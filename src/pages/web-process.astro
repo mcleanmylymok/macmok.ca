@@ -1,0 +1,73 @@
+---
+
+// assets and icon
+import { Icon } from "astro-icon/components";
+import { Image } from "astro:assets";
+import cta from "../media/web-process/cta.jpg";
+
+import process from "../loops/web-process.json";
+// templates and components 
+import MainTemplate from "../templates/main-template.astro";
+import Container from "../components/container.astro";
+import Intro from "../components/intro/index.astro";
+---
+<MainTemplate title="My Web Production Process" lede="I follow a tried and true method for producing modern, maintainable ands scalable websites from scratch with little to no AI" author="McLean Mylymok" keywords={["Web process", "web production", "web production workflow"
+]} >
+
+<!-- Hero -->
+  <section class="content-hardy">
+        <Container width ="standard" smartSpacing customClass="content-hardy__inner" >
+            <h1 class="content-hardy__seo-heading">My Process</h1>
+            <span class="content-hardy__heading">Clean and Modern Websites That Actually Convert</span>
+            <p class="content-hardy__body">My production workflow results in websites that are maintainable, scalable, and accessible. I strive to produce my websites using the industry standards that I am learning in my classes. When it comes to web production, quality and craft are my priorities.</p>
+        </Container>
+    </section>
+
+    <!-- workflow -->
+     <section class="workflow">
+        <Container customClass="workflow__inner" width="standard">
+            <h2 class="workflow__heading">My Start-to-Finish Workflow</h2>
+            <ul class="workflow__list">
+                {
+                    process.map((step) => (
+                        <li class="process__step-wrapper">
+                            <article class="step-card">
+                                <div class="step-card__inner">
+                                    <div class="step-card__content-wrapper">
+                                        <h3 class="process__step-card-heading">{step.title}</h3>
+                                        <p class="process__step-card-lede">{step.lede}</p>
+                                        <figure class="step-card__icon-wrapper">
+                                            <Icon name={step.icon} class="step-card__icon"/>
+                                        </figure>
+                                    </div>
+                                    <figure class="step-card__media-wrapper">
+                                        <img src={step.img.src} alt={step.img.alt} title={step.img.citation}>
+                                    </figure>
+                                </div>
+                            </article>
+                        </li>
+                    ))
+                }
+            </ul>
+        </Container>
+     </section>
+     <!-- Call to action -->
+     <section class="process-cta">
+        <Container customClass="process-cta__inner" width="standard">
+            <Intro 
+                blockName="process-cta"
+                hasEyebrow={false}
+                marketingHeading="Start Your Website Project Today!"
+                lede="I will work with you to understand what the site needs to accomplish, shape the content and layout, and build a responsive, accessible website that is easy to maintain. Every decision has a purpose: stronger communication, smoother browsing, faster updates, and a result that reflects your brand. From the first outline to launch, the work stays organized, collaborative, and easy to follow throughout. You will know what is happening, what comes next, and what is needed from you along the way. If you are planning a new website or have one that needs rebuilding, start with a conversation."
+                alignment="left"
+                HasButtons
+                buttonOneHref="/contact"
+                buttonOneText="Contact Me"
+                />
+
+                <figure class="proces-cta__media-wrapper">
+                    <Image src={cta} alt="A Website on a Mac computer" title="cta - taken by Vera Ciers on February 5th, 2016. On pexels.com - https://www.pexels.com/photo/silver-imac-turned-on-41227/" />
+                </figure>
+        </Container>
+     </section>
+</MainTemplate>

@@ -37,6 +37,7 @@
     @media (width > 760px) {
       text-align: center;
       align-items: center;
+      margin: auto;
       justify-content: center;
     }
   }

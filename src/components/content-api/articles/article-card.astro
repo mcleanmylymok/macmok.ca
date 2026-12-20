@@ -1,0 +1,51 @@
+---
+import type { CollectionEntry } from "astro:content";
+import { getEntries } from "astro:content";
+import { getEntry } from "astro:content";
+
+
+type Props = {
+  content: CollectionEntry<"articles">;
+};
+
+const { content } = Astro.props as Props;
+const { title, lede, date, featured_img, categories} = content.data;
+
+// resoving
+const articleCats = (
+  await Promise.all(categories.map(({category}) => getEntry(category)))
+).filter((category) => category !== undefined);
+---
+
+<article class="article-card">
+  <!-- Content Wrapper -->
+  <div class="article-card__content-wrapper">
+    <h3 class="article-card__heading">{title}</h3>
+    <time datetime={date.toISOString()} class="article-card__date">
+   <!-- Begin time logic -->   {date.toLocaleDateString(undefined, {
+        dateStyle: "medium",
+        timeZone: "UTC",
+      })}
+    </time> <!-- End time -->
+    <p class="article-card__lede">{lede}</p>
+    <a href={`/blog/${content.id}`} class="standard-btn article-card__link" data-btn="true">Read article</a>
+
+    <!-- related categories -->
+     {
+      articleCats.length > 0 && (
+        <ul class="category-list">
+          <!-- Nested loop -->
+          {articleCats.map((c) => (
+            <a class="category-list__tag" href={`/blog/category/${c.id}`} title={`Go to the ${c.data.name} category page`}>{c.data.name}</a>
+          ))}
+        </ul>
+      )
+     }
+  </div>
+  <!-- End Content Wrapper -->
+
+  <!-- Media -->
+   <figure class="article-card__media-wrapper">
+    <img src={featured_img} alt={"thumbnail for " + title} class="article-card__media">
+   </figure>
+</article>

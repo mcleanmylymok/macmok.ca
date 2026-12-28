@@ -1,0 +1,62 @@
+[
+    {
+        "title": "Discovery",
+        "lede": "First, we'll meet to discuss your project and what you're hoping to achieve. I'll ask a series of thoughtful questions to get a clear picture of your needs, your audience, and your goals. From there, I can help shape your vision so the project starts off on the right foot.",
+        "icon": "web-process/meeting",
+        "img": {
+            "src": "/public-media/web-process/meet.avif",
+            "alt": "A Team of people meeting",
+            "citation":"meeting - taken by Sora Shimazaki on October 22nd, 2020. On pexels.com - https://www.pexels.com/photo/serious-colleagues-working-together-in-office-5668495/"
+        }
+    },
+    {
+        "title": "Content",
+        "lede": "Content is the most important element to a successful website. Without clear and concise copy, people won’t convert, no matter what the layout looks like. During this phase, I‘ll write out all content for the website and collect supporting media. The content will be optimized for conversions and search engines. .",
+        "icon": "web-process/content",
+        "img": {
+            "src": "/public-media/web-process/content.jpg",
+            "alt": "Someone writing on a notepad",
+            "citation":"content - taken by www.kaboompics.com on April 19th, 2020. On pexels.com - https://www.pexels.com/photo/crop-man-with-pen-and-opened-notebook-4195401/"
+        }
+    },
+    {
+        "title": "Wireframing",
+        "lede": "Once the content is approved, I will create rough sketches of every page of your website. These aren’t the final layouts, but they map out the full structure, so you can see how everything fits together before we move into design. This phase saves time and avoids expensive changes later.",
+        "icon": "web-process/wireframe",
+        "img": {
+            "src": "/public-media/web-process/wireframe.jpg",
+            "alt": "A close up of a wireframe of a website",
+            "citation":"wireframing - taken by picjumbo.com on October 16th, 2016. On pexels.com - https://www.pexels.com/photo/white-printer-paper-196645/"
+        }
+    },
+    {
+        "title": "Design",
+        "lede": "This is where it gets interesting. It’s time to select colours, fonts, and images to craft a visual website theme that suits your brand and its personality. Beyond looking stylish, every decision is made with users in mind. What results is a website that is beautiful and simple to use.",
+        "icon": "web-process/design",
+        "img": {
+            "src": "/public-media/web-process/design.jpg",
+            "alt": "A close up of a web design being built in a design tool",
+            "citation":"design - taken by Nazmi Javier on February 1st, 2021. On unsplash.com - https://unsplash.com/photos/a-laptop-computer-sitting-on-top-of-a-wooden-table-qB5FRk87w1g producton - taken by Bibek ghosh on November 25th, 2022. On pexels.com - https://www.pexels.com/photo/programming-data-on-a-computer-14553707/"
+        }
+    },
+    {
+        "title": "Production",
+        "lede": "After all the design work, it is time to build the actual web pages. I hand code every line, rather than relying on AI, or messy page builder interfaces. I pay attention to maintainability, performance and accessibility. The end product is a durable live website that’s easy to update after launch.",
+        "icon": "web-process/production",
+        "img": {
+            "src": "/public-media/web-process/production.jpg",
+            "alt": "Some code in a text editor",
+            "citation":"design - taken by Nazmi Javier on February 1st, 2021. On unsplash.com - https://unsplash.com/photos/a-laptop-computer-sitting-on-top-of-a-wooden-table-qB5FRk87w1g producton - taken by Bibek ghosh on November 25th, 2022. On pexels.com - https://www.pexels.com/photo/programming-data-on-a-computer-14553707/"
+        }
+    },
+    {
+        "title": "Deployment and Upkeep",
+        "lede": "AThe website is done, but we need to get it online. I’ll help you pick a domain name, set up hosting and get all your website files online and working properly. If you want anything updated or changed down the road, I am always happy to help you with that.",
+        "icon": "web-process/deploy",
+        "img": {
+            "src": "/public-media/web-process/deploy.avif",
+            "alt": "A laptop with Google search engine opened",
+            "citation":"ddeploy - taken by Caio on March 30th, 2016. On pexels.com - https://www.pexels.com/photo/macbook-air-on-grey-wooden-table-67112/ cta - taken by Vera Ciers on February 5th, 2016. On pexels.com - https://www.pexels.com/photo/silver-imac-turned-on-41227/"
+        }
+    }
+]

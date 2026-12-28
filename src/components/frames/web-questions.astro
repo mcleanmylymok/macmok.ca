@@ -1,0 +1,13 @@
+---
+import Container from "../container.astro";
+import Accordion from "../accordion/index.astro"
+import questions from "../../loops/questions.json"
+
+---
+<section class="questions">
+        <Container customClass="questions__inner" smartSpacing>
+            <h2 class="questions__heading">You Have Questions? I Have <span class="highlight">Answers</span></h2>
+
+            <Accordion items={questions} mode="multiple" groupName="contact-questions" />
+        </Container>
+      </section>

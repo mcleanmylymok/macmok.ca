@@ -1,0 +1,37 @@
+---
+import MainTemplate from "../../templates/main-template.astro";
+import Container from "../../components/container.astro";
+import Intro from "../../components/intro/index.astro";
+import ProjectCard from "../../components/content-api/projects/project-card.astro";
+import { getCollection } from "astro:content";
+
+const projects = (await getCollection("projects")).sort((a, b) =>
+  a.data.title.localeCompare(b.data.title),
+);
+---
+
+<MainTemplate title="McLean Mylymok | Portfolio" lede="My official portfolio of my media project s" keywords={["Portfolio", "Showcase","Media projects"]}>
+  <section class="projects-hero">
+    <Container customClass="projects-hero__inner">
+      <Intro
+        blockName="projects-hero"
+        hasEyebrow
+        Eyebrow="Projects"
+        marketingHeading="What Your Next Media Project Could Look Like"
+        lede="Dive into my vast collection of media projects. Each creation is made with care and attention and is produced with industry standards."
+        situation="hero"
+      />
+    </Container>
+  </section>
+
+  <section class="project-feed">
+    <Container customClass="project-feed__inner">
+        <ul class="project-feed__list">
+          {projects.map((project) => 
+          <li class="project-feed__item-wrapper">
+             <ProjectCard content={project} />
+          </li>)}
+        </ul>
+    </Container>
+  </section>
+</MainTemplate>

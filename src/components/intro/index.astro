@@ -17,7 +17,7 @@ interface Props {
     hasSecondBtn?: boolean;
     buttonTwoText?: string;
     buttonTwoHref?: string;
-    theme: "dark" | "light";
+    theme?: "dark" | "light";
 }
 
 const {
@@ -43,13 +43,12 @@ const headingMapping = {
 } as const;
 
 const Tag = headingMapping[situation];
-const MarketingHeadingTag = hasEyebrow ? "p" : Tag;
 ---
 <article class={blockName && `${blockName}-intro`} data-intro-alignment={alignment} data-intro-theme={theme}>
     {hasEyebrow && (
-        <Tag class={blockName && `${blockName}-intro__eyebrow`}>{Eyebrow}</Tag>
+        <p class={blockName && `${blockName}-intro__eyebrow`}>{Eyebrow}</p>
     )}
-    <MarketingHeadingTag class={blockName && `${blockName}-intro__marketing-heading`} data-size={hasEyebrow ? situation : undefined}>{marketingHeading}</MarketingHeadingTag>
+    <Tag class={blockName && `${blockName}-intro__marketing-heading`} data-size={situation}>{marketingHeading}</Tag>
     <p class={blockName && `${blockName}-intro__lede`}>{lede}</p>
     {HasButtons && (
         <div class={blockName && `${blockName}-intro__buttons`}>

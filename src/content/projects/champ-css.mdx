@@ -1,0 +1,135 @@
+---
+title: ChampCSS
+creator: mclean-mylymok
+mediums:
+  - medium: css
+  - medium: web-production
+link: 'https://champcss.com'
+featuredImg: /images/projects/ccss.png
+---
+
+
+A variable-first, custom-class CSS framework. No build step, no config, just a well-organized cascade of plain CSS you own and can bend to your project. Write your HTML however you want, and hook into the system of variables when you are styling.
+
+This repo is the **template** that gets scaffolded into new projects. If you're looking to start a new project with ChampCSS, see [Get started](#get-started) below. If you landed here to read the source, jump to [Project structure](#project-structure).
+
+## Why ChampCSS
+
+* **Variable-first.** Nearly every visual decision (color, spacing, radius, typography) is a CSS custom property, so retheming a site means editing values in one place instead of hunting through selectors.
+* **Custom classes over utility soup.** ChampCSS favors semantic, project-specific class names. Small, zero-specificity utility classes are included for prototyping, but the framework doesn't push you toward Tailwind-style prop classes as your primary workflow.
+* **Optional plugins.** Components like buttons and cards live in their own layer and touch your HTML with specific class names. Don't want that? Delete the `plugins` folder and you're back to pure variables.
+* **No build tooling.** It's plain CSS with `@import` and `@layer`. Drop it into any project, static or framework-driven.
+
+## Get started
+
+To get started with ChampCSS, you can:
+
+* Clone the repo
+* Create a template
+* Use the new [ChampCSS CLI](https://github.com/McLeanmok/champcss_cli)
+
+The easiest way to start a new project is with the [ChampCSS CLI](https://github.com/McLeanmok/champcss_cli), which pulls this template down for you:
+
+```bash
+npx champ-css my-project
+```
+
+or
+
+```bash
+npm create champ-css my-project
+```
+
+Both fetch the latest version of this template straight from GitHub into `my-project`. See the [CLI README](https://github.com/McLeanmok/champcss_cli) for more details on how it operates.
+
+Prefer to grab this template directly? Use it as a GitHub template (via the **Use this template** button above) or clone it:
+
+```bash
+git clone https://github.com/McLeanmok/champcss.git my-project
+```
+
+Then open `index.html` in a live server, or link `css/index.css` from your own markup.
+
+## Project structure
+
+```
+champcss/
+├── index.html                 # Minimal starter page
+├── champcss.manifest.json     # Marks which paths are safe to overwrite on update
+└── css/
+    ├── index.css               # Bundler — imports everything below, in cascade order
+    ├── reset.css                # Global reset (layer: champ-reset)
+    ├── custom.css                # Your variable overrides go here
+    ├── styles.css                 # Your custom CSS goes here (empty by default)
+    ├── utils/
+    │   ├── index.css                # Bundler for utils
+    │   ├── variables.css             # All design tokens: color, spacing, type, components
+    │   └── classes.css               # Zero-specificity utility classes (layer: champ-classes)
+    └── plugins/
+        ├── index.css                 # Bundler for plugins
+        ├── buttons.css                # .standard-btn and variants
+        └── cards.css                  # .standard-card and variants
+```
+
+`css/index.css` loads everything in this order: **reset → utils (variables, then classes) → plugins (buttons, then cards) → custom → styles**. Later files override earlier ones, so your overrides in `custom.css` and your own work in `styles.css` always win.
+
+## Customizing
+
+Almost everything is a variable defined in `css/utils/variables.css`. Rather than editing that file directly, override what you need in `css/custom.css`, which loads after it:
+
+```css
+:root {
+  --primary: oklch(0.55 0.18 250);
+  --font-family-primary: "Inter", sans-serif;
+}
+```
+
+A few things worth knowing about the variable system:
+
+* **Color families**: `primary`, `secondary`, `tertiary`, `surface`, `accent`, `danger`, `success`, `info`, `warning`. Each one generates `-ultra-dark`, `-dark`, `-mid`, `-light`, and `-ultra-light` variants automatically via `color-mix()`, so changing a single base color updates its whole tonal range.
+* **Component tokens** (buttons, cards, inputs, pills) are built from the color and spacing tokens, so they inherit theme changes without extra work — but each is also individually overridable if you need a one-off.
+* Anything you don't override falls back to the framework defaults.
+
+Write your project-specific CSS in `css/styles.css`. It's intentionally empty in a fresh scaffold.
+
+## Utility classes
+
+`css/utils/classes.css` ships two kinds of classes, both wrapped in cascade layers so they're easy to override or delete:
+
+* **Core classes** — `.container`, `.container-wide`, `.container-narrow`, `.skip-to-main`, `.sr-only`. Low-risk helpers you'll likely always want.
+* **Prop classes** — single-purpose utilities in the spirit of Tailwind. Use them sparingly: for quick prototyping, or for one-off styles you're confident won't repeat. For anything else, prefer a named class in `styles.css` so there's one source of truth for your design.
+
+## Plugins
+
+Plugins are optional components that apply styles based on class names in your HTML (`.standard-btn`, `.standard-card`, and their variants/modifiers). Each plugin documents its own classes at the top of its file. If you'd rather not have any framework opinions touching your markup, delete `css/plugins/` and remove its `@import` from `css/index.css`.
+
+## Updating
+
+Run this from an existing ChampCSS project to pull the latest framework files:
+
+```bash
+npx champ-css update
+```
+
+This only touches the paths listed in `champcss.manifest.json` as `overwritable`:
+
+```json
+{
+  "overwritable": ["css/reset.css", "css/utils", "css/plugins"]
+}
+```
+
+Everything else — `custom.css`, `styles.css`, `index.html`, and any files you've added — is left alone. Anything inside an overwritable path that you've hand-edited will be lost on update, so keep your own changes in `custom.css`/`styles.css` rather than editing core files directly.
+
+## Credits
+
+* Reset compiled from Andy Bell's [A (more) modern CSS Reset](https://piccalil.li/blog/a-more-modern-css-reset/) and [Kevin Powell's reset](https://codepen.io/kevinpowell/pres/GRVoWOe?editors=0100).
+* `.container` pattern from Kevin Powell's [top 5 front-end tips](https://www.youtube.com/watch?v=DGOeyJjq80g\&t=1132s).
+* `.sr-only` from the [Accessibility Developer Guide](https://www.accessibility-developer-guide.com/examples/hiding-elements/visually/).
+
+## Key Links
+
+* [ChampCSS website](https://champcss.com)
+* [ChampCSS CLI](https://github.com/McLeanmok/champcss_cli)
+* [Report an issue](https://github.com/McLeanmok/champcss/issues)
+* [Documentation](https://app.notion.com/p/ChampCSS-Docs-243bd422431a8086a00ccd88de344f96)

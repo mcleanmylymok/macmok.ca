@@ -1,0 +1,61 @@
+---
+import MainTemplate from "../../templates/main-template.astro";
+import Container from "../../components/container.astro";
+import { getCollection, getEntry, render } from "astro:content";
+
+export async function getStaticPaths() {
+  const projects = await getCollection("projects");
+
+  return projects.map((project) => ({
+    params: { slug: project.id },
+    props: { project },
+  }));
+}
+
+const { project } = Astro.props;
+const { title, creator, mediums, categories, featuredImg, link } = project.data;
+const { Content } = await render(project);
+
+const [resolvedCreator, resolvedMediums, resolvedCategories] = await Promise.all([
+  getEntry(creator),
+  Promise.all(mediums.map(({ medium }) => getEntry(medium))).then((entries) =>
+    entries.filter((entry) => entry !== undefined),
+  ),
+  Promise.all(categories.map(({ category }) => getEntry(category))).then(
+    (entries) => entries.filter((entry) => entry !== undefined),
+  ),
+]);
+---
+
+<MainTemplate title={title}>
+  <section class="project-hero">
+      <figure class="project-hero__media-wrapper"><img src={featuredImg} alt={title} class="project-hero__media" /></figure>
+    <Container width="standard" customClass="project-hero__inner">
+      <!-- Content wrapper -->
+      <div class="project-hero__content-wrapper">
+        <h1 class="project-hero__heading">{title}</h1>
+        <!-- Creator Byline -->
+
+        {resolvedCreator && <p class="project-hero__creator">By {resolvedCreator.data.name}</p>}
+        <!-- Creator -->
+        {resolvedMediums.length > 0 && (
+          <ul class="project-mediums">
+            {resolvedMediums.map((medium) => <li><a href={`/projects/by-medium/${medium.id}`} class="project-mediums__medium-tag">{medium.data.name}</a></li>)}
+          </ul>
+        )}
+        
+        <a class="standard-btn project-hero__link" href={link}>Visit project</a>
+      </div>
+    </Container>
+  </section>
+
+  <section class="project-content">
+    <Container width="standard" customClass="project-content__inner">
+      <article class="project-content__body">
+        <div class="longform">
+          <Content />
+        </div>
+      </article>
+    </Container>
+  </section>
+</MainTemplate>

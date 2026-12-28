@@ -1,0 +1,36 @@
+---
+import Container from "../container.astro";
+import Intro from "../intro/index.astro";
+import Button from "../button.astro";
+import { getCollection } from "astro:content";
+import type { CollectionEntry } from "astro:content";
+import ProjectCard from "../content-api/projects/project-card.astro";
+
+interface Props {
+    article: CollectionEntry<"projects">[];
+}
+
+const projects = await getCollection("projects");
+---
+
+<section class="project-feed">
+    <Container customClass="project-feed__inner" smartSpacing>
+        <Intro
+            hasEyebrow
+            Eyebrow="Portfolio"
+            marketingHeading="My Latest and Greatest Projects"
+            lede="Check out my media projects. Each one is crafted by hands, and follows industry standards."
+            blockName="project-feed"
+        />
+        <ul class="project-feed__list">
+            {
+             projects.slice(0, 4).map((p) => (
+                <li>
+                    <ProjectCard content={p} />
+                </li>
+             ))   
+            }
+        </ul>
+        <Button theme="primary" href="/blog" title="Visit my portfolio page" text="View My Portfolio" customClasses="project-feed__button"/>
+    </Container>
+</section>

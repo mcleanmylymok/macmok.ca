@@ -16,10 +16,15 @@
   },
   {
     "text": "Blog",
-    "href":"https://substack.com/@macmok05",
-    "title": "Read my latest blog posts & insights on substack THIS IS A LINK THAT WILL TAKE YOU AWAY FROM MY SITE!"
+    "href":"/blog",
+    "title": "Read my latest blog posts & insights."
   },
-
+  {
+    "text": "Projects", 
+    "title": "Visit My Portfolio",
+    "href": "/projects"
+  },
+  
   {
     "text":"Get In Touch",
     "href":"/contact",

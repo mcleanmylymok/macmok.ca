@@ -8,10 +8,23 @@ import hero from "../media/about/hero.jpg";
 import about from "../media/about/about.webp";
 import media from "../media/about/media.jpg";
 import music from "../media/about/music.jpg";
-import adventure from "../media/about/adventure.webp";   
+import adventure from "../media/about/adventure.webp";  
+
+// posts
+import RecentPosts from "../components/frames/recent-posts.astro";
+
+// extra code for the frame
+import { getCollection } from "astro:content";
+import RecentProjects from "../components/frames/recent-projects.astro";
+
+const recentArticles = (await getCollection("articles")).sort(
+  (a, b) => b.data.date.valueOf() - a.data.date.valueOf()
+);
+
+const recentProjects = await getCollection("projects");
 ---
 
-<MainTemplate title="McLean Mylymok | About" description="Learn more about me. Find out about my hobbies, and interests. " author="McLean Mylymok" keywords={[
+<MainTemplate title="McLean Mylymok | About" lede="Learn more about me. Find out about my hobbies, and interests. " author="McLean Mylymok" keywords={[
     "about",
     "me",
     "hobbies",
@@ -97,6 +110,8 @@ import adventure from "../media/about/adventure.webp";
                     <!-- and hobby -->
         </Container>
         </section>
+        	  <RecentPosts article={recentArticles}/>
+              <RecentProjects project={recentProjects} />
         <!-- Music -->
          <section class="music">
         <Container width="standard" smartSpacing customClass="music__inner">

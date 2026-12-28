@@ -37,16 +37,12 @@
     color: var(--white);
     border-radius: 100vh;
     padding: var(--sp-100);
-    font-size: var(--chip-font-size);
+    font-size: var(--fs-p) / 1.5;
   }
 }
 
 @layer champ-cards {
   @mixin card($theme) {
-    // Locally Scoped Card Variables
-    --btn-hover-lightness: 90%;
-    --btn-hover-opacity: 0.8;
-
     display: grid;
     gap: var(--card__gap);
     background-color: var(--primary-card__bg);
@@ -57,7 +53,7 @@
       font-size: var(--card__heading-font-size);
     }
     &__body {
-      font-size: var(--card__body-font-size);
+      font-size: var(--card-body-font-size);
       margin: auto 0;
     }
     &__btn {
@@ -70,9 +66,7 @@
       transition: var(--btn-animation);
       &:hover,
       &:focus {
-        background: hsl(
-          var(--primary-h) var(--primary-s) var(--btn-hover-lightness) / 08
-        );
+        background: color-mix(in oklch, var(--primary) 8%, transparent);
       }
     }
 
@@ -84,12 +78,7 @@
       &__btn {
         &:hover,
         &:focus {
-          background: hsl(
-            var(--secondary-h)
-              var(--secondary-s)
-              var(--btn-hover-lightness) /
-              08
-          );
+          background: color-mix(in oklch, var(--secondary) 8%, transparent);
         }
       }
     } @else if $theme == "tertiary" {
@@ -100,12 +89,7 @@
       &__btn {
         &:hover,
         &:focus {
-          background: hsl(
-            var(--secondary-h)
-              var(--secondary-s)
-              var(--btn-hover-lightness) /
-              08
-          );
+          background: color-mix(in oklch, var(--tertiary) 8%, transparent);
         }
       }
     }
@@ -134,7 +118,7 @@
     font-size: var(--card__heading-font-size);
   }
   [class$="-card__body"] {
-    font-size: var(--card__body-font-size);
+    font-size: var(--card-body-font-size);
     margin: auto 0;
   }
 }

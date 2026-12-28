@@ -1,0 +1,173 @@
+---
+import MainTemplate from "../../templates/main-template.astro";
+import Container from "../../components/container.astro";
+import ArticleCard from "../../components/content-api/articles/article-card.astro";
+import { getCollection, getEntry, render } from "astro:content";
+
+export const prerender = true;
+
+export async function getStaticPaths() {
+  const articles = await getCollection("articles");
+
+  return articles.map((article) => ({
+    params: { slug: article.id },
+    props: { article },
+  }));
+}
+
+const { article } = Astro.props;
+const { title, lede, date, categories, author, featured_img } = article.data;
+const { Content, headings } = await render(article);
+
+const resolvedCategories = (
+  await Promise.all(categories.map((c) => getEntry(c.category)))
+).filter((cat) => cat !== undefined);
+
+const resolvedAuthor = author ? await getEntry(author) : undefined;
+
+// Related posts: other articles sharing at least one category, newest first.
+const allArticles = await getCollection("articles");
+const currentCategoryIds = new Set(
+  categories.map((c) => c.category.id)
+);
+
+const related = allArticles
+  .filter(
+    (a) =>
+      a.id !== article.id &&
+      a.data.categories.some((c) =>
+        currentCategoryIds.has(c.category.id)
+      )
+  )
+  .sort((a, b) => b.data.date.valueOf() - a.data.date.valueOf())
+  .slice(0, 3);
+
+  // table of contents 
+  const toc = headings.filter(({ depth }) => depth === 2 || depth === 3)
+
+  
+import SeriesArticlesWidget from "../../components/content-api/series/series-widget.astro";
+
+const seriesReferenceId = article.data.series?.id;
+const seriesId = seriesReferenceId
+  ?.replace(/^src\/content\/series\//, "")
+  .replace(/\.mdx$/, "");
+
+const series = seriesId
+  ? (await getCollection("series")).find((entry) => entry.id === seriesId)
+  : undefined;
+  const seriesArticles = series
+  ? (await getCollection("articles"))
+      .filter((entry) => {
+        const referenceId = entry.data.series?.id;
+        const referencedId = referenceId
+          ?.replace(/^src\/content\/series\//, "")
+          .replace(/\.mdx$/, "");
+
+        return referencedId === series.id;
+      })
+      .sort((a, b) => a.data.date.valueOf() - b.data.date.valueOf())
+  : [];
+---
+
+<MainTemplate title={title} lede={lede} author={resolvedAuthor?.data.name}>
+  <section class="article-hero">
+    <Container width="standard" customClass="article-hero__inner">
+      <div class="article-hero__content-wrapper">
+        <h1 class="article-hero__heading">{title}</h1>
+        <p class="article-hero__lede">{lede}</p>
+        <time datetime={date.toISOString()} class="article-hero__date">
+          {date.toLocaleDateString(undefined, {
+            dateStyle: "medium",
+            timeZone: "UTC",
+          })}
+        </time>
+        <!-- Byline -->
+        {resolvedAuthor && (
+          <div class="byline">
+            {resolvedAuthor.data.avatar && (
+              <img
+                src={resolvedAuthor.data.avatar}
+                alt={resolvedAuthor.data.name}
+                class="byline__avatar"
+              />
+            )}
+              <p class="byline__name">Eloquently written by {resolvedAuthor.data.name}</p>
+              
+          </div>
+        )} <!-- End Byline -->
+        <!-- Categories -->
+        {resolvedCategories.length > 0 && (
+          <ul class="category-list">
+            {resolvedCategories.map((category) => (
+              <li>
+                <a
+                  class="category-list__tag"
+                  href={`/blog/category/${category.id}`}
+                  title={`Go to the ${category.data.name} category page`}
+                >
+                  {category.data.name}
+                </a>
+              </li>
+            ))}
+          </ul>
+        )} <!-- End Categories  -->
+      </div> <!-- End content wrapper -->
+
+      <img src={featured_img} alt={title} class="article__featured-img" />
+
+      
+    </Container>
+  </section>
+
+  <section class="article-content">
+    <Container width="standard" customClass="article-content__inner">
+      <article class="article-content__body longform">
+        <aside class="article-content__sidebar">
+          <!-- Table of contents  -->
+                 {
+          toc.length > 0 && (
+            <nav class="toc"aria-label="Table of contents">
+              <h2 class="toc__heading">In This Post</h2>
+              <ul class="toc__list">
+                {toc.map(({slug, text, depth}) => (
+                  <li data-depth={depth}><a href={`#${slug}`} class="toc__link">{text}</a></li>
+                ))}
+              </ul>
+          
+            </nav>
+          )
+                 }
+                 
+                 {
+                  series && (
+                    <SeriesArticlesWidget
+                    title={series.data.title}
+                    articles={seriesArticles}
+                    currentArticle={article.id}
+                    />
+                  )
+                 }
+        </aside> <!-- End Sidebar  -->
+        <div class="longform">
+          <Content />
+        </div>
+      </article>
+    </Container>
+  </section>
+
+  <!-- Related
+    -->
+  <section class="related">
+    <Container customClass="related__inner">
+      {related.length > 0 && (
+        <>
+          <h3 class="article-content__related-heading">Related Posts</h3>
+          {related.map((relatedArticle) => (
+            <ArticleCard content={relatedArticle} />
+          ))}
+        </>
+      )}
+    </Container>
+  </section>
+</MainTemplate>

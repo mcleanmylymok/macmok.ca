@@ -41,16 +41,17 @@
     justify-content: space-between;
     align-items: center;
   }
-  // making sure that the active underline styles ONLY apply to the header links
-  [aria-current="page"] {
-    &::after {
-      content: "";
-      display: block;
-      width: 100%;
-      height: pixel(2);
-      background: var(--primary-base);
-      margin-top: var(--sp-50);
-    }
+}
+
+// Keep the active-page underline on navigation links, not the button-styled last item.
+.site-header__nav-links > :not(:last-child) [aria-current="page"] {
+  &::after {
+    content: "";
+    display: block;
+    width: 100%;
+    height: pixel(2);
+    background: var(--primary-base);
+    margin-top: var(--sp-50);
   }
 }
 // nav menu

@@ -1,0 +1,57 @@
+---
+import MainTemplate from "../../templates/main-template.astro";
+import Container from "../../components/container.astro";
+import Intro from "../../components/intro/index.astro";
+import ArticleCard from "../../components/content-api/articles/article-card.astro";
+import { getCollection } from "astro:content";
+
+export async function getStaticPaths() {
+  const seriesEntries = await getCollection("series");
+
+  return seriesEntries.map((series) => ({
+    params: { slug: series.id },
+    props: { series },
+  }));
+}
+
+const { series } = Astro.props;
+const { title, description } = series.data;
+
+const articles = await getCollection("articles");
+
+const seriesArticles = articles
+  .filter(
+    (article) =>
+      article.data.series?.id
+        .replace(/^src\/content\/series\//, "")
+        .replace(/\.mdx$/, "") === series.id,
+  )
+  .sort((a, b) => b.data.date.valueOf() - a.data.date.valueOf());
+---
+<MainTemplate title={title + " -- A MacMok Series"} lede={description} author="McLean Mylymok">
+<!-- Hero -->
+<section class="series-hero">
+  <Container customClass="series-hero__inner">
+    <Intro 
+    blockName="series-hero"
+    hasEyebrow
+    Eyebrow="Series"
+    marketingHeading={title}
+    lede={description}
+    alignment="left"
+    />
+  </Container>
+</section>
+
+<!-- Article loop  -->
+ <section class="post-feed">
+    <Container customClass="post-feed__inner">
+      <h2 class="sr-only">Recent posts</h2>
+      <ul class="post-feed__list">
+        {seriesArticles.map((article) => (
+          <li class="post-feed__post-wrapper"><ArticleCard content={article} hideCats/></li>
+        ))}
+      </ul>
+    </Container>
+  </section> 
+</MainTemplate>

@@ -1,0 +1,73 @@
+// this file is responsible for styling the web process page
+@use "../custom/index" as *;
+
+// section styles
+.workflow {
+  background: var(--surface-bg__ultra-light);
+}
+
+.workflow__heading {
+  @media (width > 830px) {
+    text-align: center;
+  }
+}
+
+.workflow__list {
+  display: grid;
+  gap: var(--gap-lg);
+}
+// Card styling
+.step-card {
+  container: step-card / inline-size;
+}
+.step-card__inner {
+     display: grid;
+  gap: var(--card-gap);
+
+  // changing it to two columns when it has room
+  @container step-card (inline-size > 730px) {
+    grid-template-columns: var(--grid-2-static);
+    align-items: center;
+  }
+}
+
+.step-card__content-wrapper {
+  display: grid;
+  gap: var(--gap-md);
+
+
+  @container step-card (inline-size > 730px) {
+    max-inline-size: 45ch;
+  }
+}
+:where(.process__step-wrapper:nth-child(even) .step-card__media-wrapper) {
+
+  @container step-card (inline-size > 730px) {
+    order: -1;
+  }
+}
+
+.step-card__icon-wrapper {
+  order: -1;
+  padding: var(--sp-150);
+  background: var(--secondary);
+  color: var(--white);
+  justify-self: baseline;
+  border-radius: var(--radius-lg);
+}
+
+// CTA
+.process-cta__inner {
+  display: grid;
+  gap: var(--grid-gap);
+
+  @media (width > 730px) {
+    grid-template-columns: var(--grid-2);
+    align-items: center;
+  }
+}
+.process-cta-intro {
+    @media (width > 730px) {
+        max-inline-size: 50ch;
+    }
+}

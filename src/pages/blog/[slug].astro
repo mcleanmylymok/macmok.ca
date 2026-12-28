@@ -2,12 +2,16 @@
 import MainTemplate from "../../templates/main-template.astro";
 import Container from "../../components/container.astro";
 import ArticleCard from "../../components/content-api/articles/article-card.astro";
+import SeriesArticlesWidget from "../../components/content-api/series/series-widget.astro";
 import { getCollection, getEntry, render } from "astro:content";
 
 export const prerender = true;
 
 export async function getStaticPaths() {
-  const articles = await getCollection("articles");
+  // only build pages for posts dated now or earlier
+  const articles = await getCollection("articles", ({ data }) =>
+    data.date.valueOf() <= Date.now()
+  );
 
   return articles.map((article) => ({
     params: { slug: article.id },
@@ -25,47 +29,39 @@ const resolvedCategories = (
 
 const resolvedAuthor = author ? await getEntry(author) : undefined;
 
-// Related posts: other articles sharing at least one category, newest first.
-const allArticles = await getCollection("articles");
-const currentCategoryIds = new Set(
-  categories.map((c) => c.category.id)
+// Published articles only, used for related and series lists
+const published = await getCollection("articles", ({ data }) =>
+  data.date.valueOf() <= Date.now()
 );
 
-const related = allArticles
+// Related posts: other articles sharing at least one category, newest first.
+const currentCategoryIds = new Set(categories.map((c) => c.category.id));
+
+const related = published
   .filter(
     (a) =>
       a.id !== article.id &&
-      a.data.categories.some((c) =>
-        currentCategoryIds.has(c.category.id)
-      )
+      a.data.categories.some((c) => currentCategoryIds.has(c.category.id))
   )
   .sort((a, b) => b.data.date.valueOf() - a.data.date.valueOf())
   .slice(0, 3);
 
-  // table of contents 
-  const toc = headings.filter(({ depth }) => depth === 2 || depth === 3)
+// Table of contents
+const toc = headings.filter(({ depth }) => depth === 2 || depth === 3);
 
-  
-import SeriesArticlesWidget from "../../components/content-api/series/series-widget.astro";
+// Series
+const cleanId = (id) =>
+  id?.replace(/^src\/content\/series\//, "").replace(/\.mdx$/, "");
 
-const seriesReferenceId = article.data.series?.id;
-const seriesId = seriesReferenceId
-  ?.replace(/^src\/content\/series\//, "")
-  .replace(/\.mdx$/, "");
+const seriesId = cleanId(article.data.series?.id);
 
 const series = seriesId
   ? (await getCollection("series")).find((entry) => entry.id === seriesId)
   : undefined;
-  const seriesArticles = series
-  ? (await getCollection("articles"))
-      .filter((entry) => {
-        const referenceId = entry.data.series?.id;
-        const referencedId = referenceId
-          ?.replace(/^src\/content\/series\//, "")
-          .replace(/\.mdx$/, "");
 
-        return referencedId === series.id;
-      })
+const seriesArticles = series
+  ? published
+      .filter((entry) => cleanId(entry.data.series?.id) === series.id)
       .sort((a, b) => a.data.date.valueOf() - b.data.date.valueOf())
   : [];
 ---

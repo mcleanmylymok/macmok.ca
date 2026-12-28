@@ -110,7 +110,7 @@ export default defineConfig({
           {type: "reference", name: "series", label: "Series", collections: ["series"]},
           { type: "image", name: "featured_img", label: "Featured Image" },
           { type: "string", name: "lede", label: "Lede", ui: { component: "textarea" } },
-          { type: "datetime", name: "date", label: "Date", required: true },
+          { type: "datetime", name: "date", label: "Date", required: true, u: {timeFormat: "HH:mm"} },
           {
             type: "object",
             name: "categories",

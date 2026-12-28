@@ -8,8 +8,9 @@ export const prerender = true;
 
 export async function getStaticPaths() {
   const categories = await getCollection('categories');
-  const allArticles = await getCollection('articles');
-
+const allArticles = await getCollection('articles', ({ data }) =>
+  data.date.valueOf() <= Date.now()
+);
   return categories.map((category) => ({
     params: { category: category.id },
     props: {

@@ -1,0 +1,12 @@
+name: Scheduled publish
+on:
+  schedule:
+    - cron: "7 16 * * *"   # 9:07 am in Kelowna (times are UTC)
+  workflow_dispatch:
+jobs:
+  rebuild:
+    runs-on: ubuntu-latest
+    steps:
+      - run: curl --fail -X POST "$HOOK"
+        env:
+          HOOK: ${{ secrets.DEPLOY_HOOK }}

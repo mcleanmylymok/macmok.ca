@@ -6,9 +6,10 @@ import RecentPosts from "../components/frames/recent-posts.astro";
 
 // extra code for the frame
 
-const recentArticles = (await getCollection("articles")).sort(
-  (a, b) => b.data.date.valueOf() - a.data.date.valueOf()
-);
+// Published articles only, newest first
+const recentArticles = (
+  await getCollection("articles", ({ data }) => data.date.valueOf() <= Date.now())
+).sort((a, b) => b.data.date.valueOf() - a.data.date.valueOf());
 
 // image stuff
 import Image from "astro/components/Image.astro";
@@ -27,7 +28,7 @@ import { getCollection } from "astro:content";
 <MainTemplate title="McLean Mylymok | Home" lede="Welcome to my personal website! I'm McLean Mylymok, a media producer based in Kelowna, BC. Explore my projects, blog posts, and get in touch with me." author="McLean Mylymok" keywords={[
 	"Home",
 	"main page",
-	"introdction",
+	"introduction",
 	"Mclean",
 	"Mac",
 	"Mclean Mylymok",
@@ -60,7 +61,7 @@ import { getCollection } from "astro:content";
 					<Button theme="primary" href="/about" text="Get to Know Me Better"/>
 				</div> <!-- end about content -->
 				<figure class="content-kelowna__media-wrapper">
-					<Image src={about} class="content-kelowna__media" alt="me at the Sidney pier" title="A picture of me at the Sidney pier takeen April 20th, 2024" />
+					<Image src={about} class="content-kelowna__media" alt="me at the Sidney pier" title="A picture of me at the Sidney pier taken April 20th, 2024" />
 				</figure>
 			</div>
 		  </Container>

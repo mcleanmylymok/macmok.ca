@@ -16,6 +16,6 @@ for path in sys.argv[1:]:
         continue  # toggle was already on, so don't duplicate
     body = post.content.replace("](/uploads/", "](public/uploads/")
     api.create_draft_from_markdown(title=post["title"],
-                                   subtitle=post.get("description", ""),
+                                   subtitle=post.get("lede"),
                                    markdown=body)
     print("Drafted:", path)

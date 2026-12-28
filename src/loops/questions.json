@@ -1,0 +1,42 @@
+[
+  {
+    "question": "Do you use AI in your work?",
+    "answer": "Yes, but I'm still in command. I create the layout, write my code, and build your project. Artificial intelligence is only used for debugging and background tasks."
+  },
+  {
+    "question": "Will I get charged for the discovery call?",
+    "answer": "Of course not. After we meet, I will email you a contract with details of your project and an itemized quote. If you don't want to use my services after we meet, no sweat."
+  },
+  {
+    "question": "What do you need from me? I don't have much time to write text or take photos",
+    "answer": "I'll write all the copy. If your needs are specific, I may ask you to provide photography for the website."
+  },
+  {
+    "question": "How long will it take from start to launch, and what could delay it?",
+    "answer": "Right up front, I am a university student. During the school year, I'll be working on your site, but assignments and other school related activities are priority. During this time, you can expect your website to take 3-5 month. During the summer and winter breaks, expect 1-2 months."
+  },
+  {
+    "question": "How much say do I get on the design, and how many rounds of revisions are included?",
+    "answer": "It is your project, so you'll have some say. The thing with web production is that there are certain layouts and styles that work. Typically, we will get on a Zoom, and go through a couple iterations live. After, you may request 2 more revisions."
+  },
+  {
+    "question": "Do you charge a flat fee or hourly, and what would cost extra?",
+    "answer": "I charge a flat fee. This information will be contained in your contract. Things that could increase the price are extra pages and layout revisions."
+  },
+  {
+    "question": "Who owns the website, domain and content once I've paid? If we part ways, can I take it all with me?",
+    "answer": "You own the domain and website content, but it's hosted on my server. If you decide to not use my services, we can walk through porting everything to your own hosting account"
+  },
+  {
+    "question": "Will it work well on phones and show up when people search on Google?",
+    "answer": "Your new website will look great on a phone. I will do my best to optimize it for search engines, but it can take a while for it to get picked up."
+  },
+  {
+    "question": "What happens after launch? If something breaks on a Saturday, who fixes it, and what are the ongoing fees for hosting and maintenance?",
+    "answer": "The specifics are in your contract, but you'll pay a yearly maintenance fee that'll cover maintenance. Email me, and I'll fix it"
+  },
+  {
+    "question": "Will I be able to update prices, photos and pages myself, or do I have to call you every time?",
+    "answer": "If you want to add a blog post or service, I will set up a CMS where you can enter that information yourself. Since the website will be coded, you will have to email me your content and then I will add it to your website. All content updates are included in your maintenance fee."
+  }
+]

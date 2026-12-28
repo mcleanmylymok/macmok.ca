@@ -1,6 +1,7 @@
 import { glob } from "astro/loaders";
 import { defineCollection, reference, z } from "astro:content";
 
+// article
 const articles = defineCollection({
   loader: glob({
     base: "src/content/articles",
@@ -16,9 +17,21 @@ const articles = defineCollection({
       .max(3)
       .default([]),
     author: reference("authors").optional(),
+    series: reference("series").optional(),
+    shootToSubstack: z.boolean().optional(),
   }),
 });
-
+// series
+const series = defineCollection({
+  loader: glob({
+    base: "src/content/series",
+    pattern: "**/*.mdx"
+  }),
+  schema: z.object({
+    title: z.string(),
+    description: z.string(),
+  })
+});
 // categories 
 const categories = defineCollection({
   loader: glob({
@@ -103,6 +116,7 @@ export const collections = {
   articles,
   authors,
   categories,
+  series,
   mediums,
   tidbits,
   projects,

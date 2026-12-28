@@ -8,7 +8,20 @@ import hero from "../media/about/hero.jpg";
 import about from "../media/about/about.webp";
 import media from "../media/about/media.jpg";
 import music from "../media/about/music.jpg";
-import adventure from "../media/about/adventure.webp";   
+import adventure from "../media/about/adventure.webp";  
+
+// posts
+import RecentPosts from "../components/frames/recent-posts.astro";
+
+// extra code for the frame
+import { getCollection } from "astro:content";
+import RecentProjects from "../components/frames/recent-projects.astro";
+
+const recentArticles = (await getCollection("articles")).sort(
+  (a, b) => b.data.date.valueOf() - a.data.date.valueOf()
+);
+
+const recentProjects = await getCollection("projects");
 ---
 
 <MainTemplate title="McLean Mylymok | About" lede="Learn more about me. Find out about my hobbies, and interests. " author="McLean Mylymok" keywords={[
@@ -38,7 +51,7 @@ import adventure from "../media/about/adventure.webp";
 
                     <p class="hero-kelowna__body">Oh, hello there! Right away, there are two things that you should know about me. First, I’m extremely funny, and love all kinds of humor. Secondly, I live with Cerebral Palsy, which for me, affects my physical functions. I use an eyegaze system to communicate with peers, and complete work. Anything you can do with a keyboard and mouse, I can do with my eyes.</p>
                     <p class="hero-kelowna__body">
-                    Throughout my life, I’ve moved a few times. I was born on the Sunshine Coast, then lived on Texada Island for a few years before spending the last ten years in the Oceanside area. I have managed to create a circle of friends and family around me who are constantly challenging me to make the most of life. The people in my circle care about my academic performance, musical interests, and overall wellbeing. 
+                    Throughout my life, I’ve moved a few times. I was born on the Sunshine Coast, then lived on Texada Island for a few years before, moved to the Ocenside area for a decade, and now I live in Kelowna. I have managed to create a circle of friends and family around me who are constantly challenging me to make the most of life. The people in my circle care about my academic performance, musical interests, and overall wellbeing. 
                     </p>
                     </article>
 				</div> <!-- end about content -->
@@ -97,6 +110,8 @@ import adventure from "../media/about/adventure.webp";
                     <!-- and hobby -->
         </Container>
         </section>
+        	  <RecentPosts article={recentArticles}/>
+              <RecentProjects project={recentProjects} />
         <!-- Music -->
          <section class="music">
         <Container width="standard" smartSpacing customClass="music__inner">

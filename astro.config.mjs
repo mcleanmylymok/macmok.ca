@@ -24,6 +24,11 @@ export default defineConfig({
   vite: {
     plugins: [adminIndexRedirect],
   },
+  markdown: {
+    shikiConfig: {
+      theme: "github-dark",
+    },
+  },
   integrations: [
     mdx(),
     purgecss({

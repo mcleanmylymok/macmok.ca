@@ -1,19 +1,27 @@
 ---
 import type { CollectionEntry } from "astro:content";
-import { getEntries } from "astro:content";
 import { getEntry } from "astro:content";
 
 
 type Props = {
   content: CollectionEntry<"articles">;
+  hideCats?: boolean,
 };
 
-const { content } = Astro.props as Props;
+const { content, hideCats = false } = Astro.props as Props;
 const { title, lede, date, featured_img, categories} = content.data;
 
-// resoving
-const articleCats = (
-  await Promise.all(categories.map(({category}) => getEntry(category)))
+const articleCats = hideCats ? [] : (
+  await Promise.all(
+    categories.map(({ category }) =>
+      getEntry(
+        "categories",
+        category.id
+          .replace(/^src\/content\/categories\//, "")
+          .replace(/\.mdx$/, ""),
+      ),
+    ),
+  )
 ).filter((category) => category !== undefined);
 ---
 
@@ -33,10 +41,11 @@ const articleCats = (
     <!-- related categories -->
      {
       articleCats.length > 0 && (
-        <ul class="category-list">
-          <!-- Nested loop -->
+        <ul class="category-list" data-tag-pinned>
           {articleCats.map((c) => (
-            <a class="category-list__tag" href={`/blog/category/${c.id}`} title={`Go to the ${c.data.name} category page`}>{c.data.name}</a>
+            <li>
+              <a class="category-list__tag" href={`/blog/category/${c.id}`} title={`Go to the ${c.data.name} category page`}>{c.data.name}</a>
+            </li>
           ))}
         </ul>
       )
@@ -48,4 +57,4 @@ const articleCats = (
    <figure class="article-card__media-wrapper">
     <img src={featured_img} alt={"thumbnail for " + title} class="article-card__media">
    </figure>
-</article>
+</article>  

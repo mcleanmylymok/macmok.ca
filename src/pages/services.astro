@@ -8,6 +8,10 @@ import hero from "../media/services/hero.jpg";
 
 // Loops
 import services from "../loops/services.json";
+import RecentProjects from "../components/frames/recent-projects.astro";
+import { getCollection } from "astro:content";
+import WebQuestions from "../components/frames/web-questions.astro";
+const recentProjects =  await getCollection("projects")
 ---
 
 <MainTemplate title="McLean Mylymok | Services" lede="Discover my media production services, and how I can provide the most value to your project. I do web production, audio production, and photography." author="McLean Mylymok" keywords={[
@@ -65,4 +69,7 @@ import services from "../loops/services.json";
             </ul>
         </Container>
     </section>
+
+    <RecentProjects  article={recentProjects}/>
+    <WebQuestions />
 </MainTemplate>

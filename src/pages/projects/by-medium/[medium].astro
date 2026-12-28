@@ -36,10 +36,14 @@ const { medium, projects } = Astro.props;
       <h1>{medium.data.name} Projects</h1>
     </Container>
   </section>
-
-  <section class="project-gallery">
-    <Container customClass="project-gallery__inner">
-      {projects.map((project) => <ProjectCard content={project} />)}
+<section class="project-feed">
+ <Container customClass="project-feed__inner">
+        <ul class="project-feed__list">
+          {projects.map((project) => 
+          <li class="project-feed__item-wrapper">
+             <ProjectCard content={project} />
+          </li>)}
+        </ul>
     </Container>
   </section>
 </MainTemplate>

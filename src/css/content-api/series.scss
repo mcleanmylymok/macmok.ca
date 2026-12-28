@@ -1,0 +1,85 @@
+// all the styling related to series
+:where(:root) {
+  --series-brand-colour: color-mix(in srgb, var(--surface) 20%, var(--white));
+}
+
+// archive
+.series-archive-hero {
+  background: var(--series-brand-colour);
+}
+
+.series-archive-hero__inner {
+  @media (width > 730px) {
+    text-align: center;
+  }
+}
+
+.series-archive-hero-intro__lede {
+  @media (width > 730px) {
+    margin: auto;
+  }
+}
+
+.series-feed__series-list {
+  display: grid;
+  gap: var(--grid-gap);
+  grid-template-columns: var(--grid-3);
+}
+
+// card
+.series-card {
+  background: var(--series-brand-colour);
+  gap: calc(var(--card-gap) / 1.8);
+  position: relative;
+  isolation: isolate;
+}
+.series-card > :not(.series-card__link) {
+  position: relative;
+  z-index: 2;
+}
+.series-card__count {
+  background: var(--primary);
+  color: var(--white);
+  padding: var(--sp-100);
+  place-self: flex-start;
+
+  order: -1;
+  font-weight: var(--fw-bold);
+  letter-spacing: var(--pill__letter-spacing);
+  text-transform: uppercase;
+}
+
+.series-card__link {
+  padding: 0;
+  margin: 0;
+  display: grid;
+  gap: calc(var(--card-gap) / 1.8);
+  padding: var(--card__padding);
+  color: inherit;
+
+  &::after {
+    content: "";
+    position: absolute;
+    inset: 0;
+    z-index: 1;
+  }
+  
+}
+
+// widget
+.series-widget {
+  order: -1;
+  display: grid;
+  gap: var(--gap-md);
+  padding: var(--sp-200);
+  background: var(--series-brand-colour);
+}
+.series-widget__list {
+  display: grid;
+  gap: var(--gap-sm);
+}
+.series-widget__heading {
+  font-size: var(--fs-h4);
+  font-weight: var(--fw-bold);
+  line-height: var(--lh-headings);
+}

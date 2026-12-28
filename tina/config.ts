@@ -16,18 +16,7 @@ export default defineConfig({
   },
   schema: {
     collections: [
-      {
-        name: "authors",
-        label: "Authors",
-        path: "src/content/authors",
-        format: "mdx",
-        fields: [
-          { type: "string", name: "name", label: "Full Name", isTitle: true, required: true },
-          { type: "string", name: "email", label: "Email Address" },
-          { type: "image", name: "avatar", label: "Avatar" },
-          { type: "string", name: "bio", label: "Bio", ui: { component: "textarea" } },
-        ],
-      },
+   
       {
         name: "categories",
         label: "Categories",
@@ -101,6 +90,16 @@ export default defineConfig({
         ],
       },
       {
+        name: "series",
+        label: "Series",
+        path: "src/content/series",
+        format: "mdx",
+        fields: [
+          {type: "string", name: "title", label: "Series Title", required: true},
+          {type: "rich-text", name: "description", label: "Description", required: true}
+        ]
+      },
+      {
         name: "articles",
         label: "Articles",
         path: "src/content/articles",
@@ -108,6 +107,7 @@ export default defineConfig({
         fields: [
           { type: "string", name: "title", label: "Title", isTitle: true, required: true },
           { type: "reference", name: "author", label: "Author", collections: ["authors"] },
+          {type: "reference", name: "series", label: "Series", collections: ["series"]},
           { type: "image", name: "featured_img", label: "Featured Image" },
           { type: "string", name: "lede", label: "Lede", ui: { component: "textarea" } },
           { type: "datetime", name: "date", label: "Date", required: true },
@@ -132,6 +132,7 @@ export default defineConfig({
               },
             ],
           },
+          { type: "boolean", name: "shootToSubstack", label: "Shoot to Substack drafts" },
           { type: "rich-text", name: "body", label: "Body", isBody: true },
         ],
       },
@@ -204,6 +205,18 @@ export default defineConfig({
             ],
           },
           { type: "rich-text", name: "body", label: "Readme File", isBody: true },
+        ],
+      },
+      {
+        name: "authors",
+        label: "Authors",
+        path: "src/content/authors",
+        format: "mdx",
+        fields: [
+          { type: "string", name: "name", label: "Full Name", isTitle: true, required: true },
+          { type: "string", name: "email", label: "Email Address" },
+          { type: "image", name: "avatar", label: "Avatar" },
+          { type: "string", name: "bio", label: "Bio", ui: { component: "textarea" } },
         ],
       },
     ] as Collection[],

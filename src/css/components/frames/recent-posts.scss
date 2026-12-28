@@ -1,0 +1,14 @@
+.article-feed__inner {
+    display: grid;
+    gap: var(--gap-lg);
+
+    @media (width > 730px) {
+        align-items: center;
+        
+    }
+}
+.article-feed__button {
+    @media (width > 730px) {
+        justify-self: center;
+    }
+}

@@ -1,0 +1,91 @@
+// This file is responsible for styling related to the projects system. This includes components, templates and other pieces
+
+// ARCHIVE
+// Hero
+
+.projects-hero {
+    background: var(--secondary);
+    color: var(--white);
+}
+
+.projects-hero-intro__lede {
+    @media (width > 730px) {
+        margin: auto;
+    }
+}
+
+// Project card + grid
+.project-feed__list {
+    display: grid;
+    gap: var(--grid-gap);
+    grid-template-columns: var(--grid-3);
+}
+.project-card {
+    display: grid;
+    gap: var(--card__gap);
+    background: color-mix(in srgb, var(--secondary) 10%, var(--white));
+    padding: var(--card__padding);
+    border-radius: var(--card-radius);
+}
+
+.project-card__content-wrapper {
+    display: grid;
+    gap: var(--gap-sm);
+}
+.project-mediums {
+    display: flex;
+    gap: var(--gap-sm);
+}
+.project-mediums__medium-tag {
+    font-size: calc(var(--fs-links) / 2);
+    padding: var(--sp-100);
+    background: var(--secondary);
+    color: var(--white);
+}
+
+.project-hero {
+    isolation: isolate;
+    overflow: hidden;
+    position: relative;
+    padding: calc(var(--section-padding-lg) * 1.5); 
+}
+
+.project-hero__media-wrapper {
+    position: absolute;
+    inset: 0;
+    inline-size: 100%;
+    block-size: 100%;
+    z-index: -1;
+    object-fit: cover;
+    &::after {
+        content: "";
+        position: absolute;
+        inset: 0;
+        background-color: color-mix(in srgb, var(--white) 90%, transparent);
+    }
+    
+}
+.project-hero__content-wrapper {
+    display: grid;
+    gap: var(--gap-md);
+    
+    @media (width > 730px) {
+        align-items: center
+        ;
+        place-items: center;
+        justify-content: center; 
+    }
+}
+
+.project-hero__link {
+    @media (width > 730px) {
+        margin: auto;
+    }
+}
+
+// archive 
+.projects-hero__inner {
+    @media (width > 730px) {
+        text-align: center;
+    }
+}

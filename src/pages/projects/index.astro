@@ -10,22 +10,28 @@ const projects = (await getCollection("projects")).sort((a, b) =>
 );
 ---
 
-<MainTemplate title="Projects" lede="A selection of my projects">
+<MainTemplate title="McLean Mylymok | Portfolio" lede="My official portfolio of my media project s" keywords={["Portfolio", "Showcase","Media projects"]}>
   <section class="projects-hero">
     <Container customClass="projects-hero__inner">
       <Intro
         blockName="projects-hero"
-        hasEyebrow={false}
-        marketingHeading="Projects"
-        lede="A selection of my projects"
+        hasEyebrow
+        Eyebrow="Projects"
+        marketingHeading="What Your Next Media Project Could Look Like"
+        lede="Dive into my vast collection of media projects. Each creation is made with care and attention and is produced with industry standards."
         situation="hero"
       />
     </Container>
   </section>
 
-  <section class="project-gallery">
-    <Container customClass="project-gallery__inner">
-      {projects.map((project) => <ProjectCard content={project} />)}
+  <section class="project-feed">
+    <Container customClass="project-feed__inner">
+        <ul class="project-feed__list">
+          {projects.map((project) => 
+          <li class="project-feed__item-wrapper">
+             <ProjectCard content={project} />
+          </li>)}
+        </ul>
     </Container>
   </section>
 </MainTemplate>

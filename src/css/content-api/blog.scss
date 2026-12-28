@@ -1,60 +1,160 @@
 // this file contains all the styling content related to the blog. This includes components, templates, sections and other pieces
 
-// Archive 
+// Archive
 .blog-hero {
-    background: var(--primary);
-    color: var(--white);
-    padding-block: var(--section-padding-xl);
+  background: var(--primary);
+  color: var(--white);
+  padding-block: var(--section-padding-xl);
 }
 
-.blog-hero-intro__lede {
-@media (width > 730px) {
+:where(.blog-hero-intro > *) {
+  @media (width > 730px) {
     margin: auto;
-}}
+  }
+}
 
 // Substack cta
 .press {
-    background: color-mix(in srgb, var(--secondary) 15%, var(--white))
+  background: color-mix(in srgb, var(--secondary) 15%, var(--white));
 }
 .press__inner {
-    display: grid;
-    gap: var(--grid-gap);
-    grid-template-columns: var(--grid-2);
-    @media (width > 730px) {
-        align-items: center;
-    }
+  display: grid;
+  gap: var(--grid-gap);
+  grid-template-columns: var(--grid-2);
+  @media (width > 730px) {
+    align-items: center;
+  }
 }
 :where(.press-intro .standard-btn) {
-    @media (width > 730px) {
-        margin: auto;
-    }
+  @media (width > 730px) {
+    margin: auto;
+  }
 }
 .site-pagination {
-    align-items: center;
-    display: flex;
-    gap: var(--grid-gap);
-    justify-content: center;
-    margin-block-start: var(--section-padding);
+  align-items: center;
+  display: flex;
+  gap: var(--grid-gap);
+  justify-content: center;
+  margin-block-start: var(--section-padding);
 }
 
 // article card
 .article-card {
-    :has(>&) {
-        container-type: inline-size;;
-    }
-    display: grid;
-    gap: var(--card-gap);
+  :has(> &) {
+    container-type: inline-size;
+  }
+  display: grid;
+  gap: var(--card-gap);
 
-    @container (inline-size > 800px) {
-        grid-template-columns: var(--grid-2);
-        align-items: center;
-    }
+  @container (inline-size > 800px) {
+    grid-template-columns: var(--grid-2);
+    align-items: center;
+  }
 }
 
 .article-card__content-wrapper {
-  display: grid;  
-  gap: var(--gap-md);
+  display: grid;
+  gap: calc(var(--gap-md) / 1.5);
 }
 
 .article-card__heading {
-line-height: var(--lh-p) / 1.2;}
+  line-height: var(--lh-p) / 1.2;
+}
+
+// rotating every other thumbnail
+:where(.post-feed__post-wrapper:nth-child(even) .article-card__media-wrapper) {
+  :has(> &) {
+    container-type: inline-size;
+  }
+  @container (inline-size > 730px) {
+    order: -1;
+  }
+}
+
+// Post template
+.article-hero {
+  background-color: var(--primary);
+  color: var(--white);
+}
+.article-hero__inner {
+  display: grid;
+  gap: var(--gap-lg);
+
+  @media (width > 730px) {
+    text-align: center;
+    margin: auto;
+    align-content: center;
+  }
+}
+
+.article-hero__content-wrapper {
+  display: grid;
+  gap: var(--gap-md);
+}
+.article-hero__lede {
+  @media (width > 730px) {
+    margin-inline: auto;
+  }
+}
+// sidebar and content
+.article-content__sidebar {
+  display: grid;
+  gap: var(--gap-md);
+  @media (width > 730px) {
+    align-self: stretch;
+    align-content: start;
+  }
+}
+// Table of contents
+.toc li[data-depth="3"] {
+  margin-inline-start: 1em;
+}
+
+.toc {
+  @media (width > 730px) {
+    position: sticky;
+    inset-block-start: 7rem;
+    max-block-size: calc(100dvh - 8rem);
+    overflow-y: auto;
+  }
+}
+
+.article-content__body {
+  display: grid;
+  gap: var(--gap-xl);
+  @media (width > 730px) {
+    grid-template-columns: minmax(12rem, 1fr) minmax(0, 2fr);
+    align-items: start;
+  }
+  
+  // creating that 2 column layout 
+  > .longform {
+    @media (width > 730px) {
+      grid-column: 2;
+      grid-row: 1;
+      min-inline-size: 0;
+    }
+  }
+
+  // colouring the links
+   & > .longform a{
+    color: var(--site-color);
+
+    &:hover {
+      background: var(--site-color);
+      color: var(--white);
+    }
+  }
+}
+
+// Category
+.article-category-hero {
+  background: var(--primary);
+  color: var(--white);
+}
+.article-category-hero__inner {
+  @media (width > 730px) {
+    text-align: center;
+    margin: auto;
+  }
+}

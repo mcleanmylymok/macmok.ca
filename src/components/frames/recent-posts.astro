@@ -1,0 +1,38 @@
+---
+import Container from "../container.astro";
+import Intro from "../intro/index.astro";
+import Button from "../button.astro";
+import { getCollection } from "astro:content";
+import type { CollectionEntry } from "astro:content";
+import ArticleCard from "../content-api/articles/article-card.astro";
+
+interface Props {
+    article: CollectionEntry<"articles">[];
+}
+
+const articles = (await getCollection("articles")).sort(
+  (a, b) => b.data.date.valueOf() - a.data.date.valueOf()
+);
+---
+
+<section class="article-feed">
+    <Container customClass="article-feed__inner">
+        <Intro
+            hasEyebrow
+            Eyebrow="Blog"
+            marketingHeading="Here's What I have to say"
+            lede="Read my latest articles."
+            blockName="article-feed"
+        />
+        <ul class="article-feed__list">
+            {
+             articles.slice(0, 4).map((a) => (
+                <li>
+                    <ArticleCard content={a} />
+                </li>
+             ))   
+            }
+        </ul>
+        <Button theme="primary" href="/blog" title="Visit the Blog" text="Read More" customClasses="article-feed__button"/>
+    </Container>
+</section>

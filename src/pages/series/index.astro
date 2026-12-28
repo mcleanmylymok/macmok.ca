@@ -1,0 +1,55 @@
+---
+import Container from "../../components/container.astro";
+import Intro from "../../components/intro/index.astro";
+import SeriesCard from "../../components/content-api/series/series-card.astro";
+import { getCollection } from "astro:content";
+import MainTemplate from "../../templates/main-template.astro";
+
+const seriesEntries = await getCollection("series");
+const articles = await getCollection("articles");
+
+const archive = seriesEntries
+  .map((series) => {
+    const articleCount = articles.filter(
+      (article) =>
+        article.data.series?.id
+          .replace(/^src\/content\/series\//, "")
+          .replace(/\.mdx$/, "") === series.id,
+    ).length;
+
+    return { series, articleCount };
+  })
+  .sort((a, b) =>
+    a.series.data.title.localeCompare(b.series.data.title),
+  );
+---
+<MainTemplate title="Reading Lists + Courses" lede="A collection of my series and courses" author="McLean Mylymok" keywords={["series", "Courses"]}>
+
+    <section class="series-archive-hero">
+        <Container customClass="series-archive-hero__inner">
+            <Intro 
+            blockName="series-archive-hero"
+            hasEyebrow
+            Eyebrow="Series and courses"
+            marketingHeading="Some Ideas are Too Good For One Article"
+            lede="Pick an idea and follow the trail. Explore my article reading lists, with courses coming later."
+            situation="hero"
+            />
+        </Container>
+    </section>
+
+    <!-- Series Feed -->
+     <section class="series-feed">
+      <Container customClass="series-feed__inner">
+        <ul class="series-feed__series-list">
+          {
+            archive.map(({ series, articleCount }) => (
+              <li>
+                <SeriesCard series={series} articleCount={articleCount} />
+              </li>
+            ))
+          }
+        </ul>
+      </Container>
+     </section>
+</MainTemplate>

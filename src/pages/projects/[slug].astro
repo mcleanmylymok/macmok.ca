@@ -29,31 +29,32 @@ const [resolvedCreator, resolvedMediums, resolvedCategories] = await Promise.all
 
 <MainTemplate title={title}>
   <section class="project-hero">
+      <figure class="project-hero__media-wrapper"><img src={featuredImg} alt={title} class="project-hero__media" /></figure>
     <Container width="standard" customClass="project-hero__inner">
-      <p class="project-hero__eyebrow">Project</p>
-      <h1 class="project-hero__heading">{title}</h1>
-      {resolvedCreator && <p class="project-hero__creator">By {resolvedCreator.data.name}</p>}
+      <!-- Content wrapper -->
+      <div class="project-hero__content-wrapper">
+        <h1 class="project-hero__heading">{title}</h1>
+        <!-- Creator Byline -->
 
-      {resolvedMediums.length > 0 && (
-        <ul class="project-hero__mediums">
-          {resolvedMediums.map((medium) => <li>{medium.data.name}</li>)}
-        </ul>
-      )}
-      {resolvedCategories.length > 0 && (
-        <ul class="project-hero__categories">
-          {resolvedCategories.map((category) => <li>{category.data.name}</li>)}
-        </ul>
-      )}
-
-      <a class="standard-btn project-hero__link" href={link}>Visit project</a>
-      <img src={featuredImg} alt={title} class="project-hero__image" />
+        {resolvedCreator && <p class="project-hero__creator">By {resolvedCreator.data.name}</p>}
+        <!-- Creator -->
+        {resolvedMediums.length > 0 && (
+          <ul class="project-mediums">
+            {resolvedMediums.map((medium) => <li><a href={`/projects/by-medium/${medium.id}`} class="project-mediums__medium-tag">{medium.data.name}</a></li>)}
+          </ul>
+        )}
+        
+        <a class="standard-btn project-hero__link" href={link}>Visit project</a>
+      </div>
     </Container>
   </section>
 
   <section class="project-content">
     <Container width="standard" customClass="project-content__inner">
       <article class="project-content__body">
-        <Content />
+        <div class="longform">
+          <Content />
+        </div>
       </article>
     </Container>
   </section>

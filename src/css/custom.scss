@@ -1,11 +1,11 @@
 // Kanit
-@import url("https://fonts.googleapis.com/css2?family=Kanit:ital,wght@0,100;0,200;0,300;0,400;0,500;0,600;0,700;0,800;0,900;1,100;1,200;1,300;1,400;1,500;1,600;1,700;1,800;1,900&display=swap");  
+@import url("https://fonts.googleapis.com/css2?family=Kanit:ital,wght@0,100;0,200;0,300;0,400;0,500;0,600;0,700;0,800;0,900;1,100;1,200;1,300;1,400;1,500;1,600;1,700;1,800;1,900&display=swap");
 /* Variable Overrides */
 :root {
   --ff-headings: "Kanit", sans-serif;
   --ff-body: "Kanit", sans-serif;
 
-  --primary: oklch(0.6440 0.1716 37.29);
+  --primary: oklch(0.644 0.1716 37.29);
   --secondary: oklch(0.4817 0.0749 204.19);
   --tertiary: oklch(0.8704 0.1166 88.36);
 
@@ -84,24 +84,110 @@
   --icon-size: 2rem;
   font-size: var(--icon-size);
 }
-  
+
 // Content stuff
 
 .category-list {
   display: flex;
   flex-wrap: wrap;
   gap: var(--gap-sm);
-  order: -1;
- 
+  list-style: none;
+
+  @media (width > 730px) {
+    place-content: center;
+  }
+
+  &[data-tag-pinned] {
+    order: -3;
+  }
 }
 
 .category-list__tag {
   --tag-color: var(--primary);
   padding: var(--sp-100);
   background: color-mix(in srgb, var(--tag-color) 15%, var(--white));
+  color: var(--black);
 
-  // colouring even ones 
+  // colouring even ones
   &:nth-child(even) {
     --tag-color: var(--secondary);
   }
+}
+
+// byline
+.byline {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--gap-sm);
+  @media (width > 730px) {
+    place-self: anchor-center;
+  }
+}
+.byline__avatar {
+  --avatar-size: 2rem;
+  block-size: var(--avatar-size);
+  inline-size: var(--avatar-size);
+  border-radius: var(--radius-circle);
+  align-items: center;
+}
+
+// content spacing
+.longform {
+  display: grid;
+  gap: var(--content-gap);
+
+  & :is(h2, h3) {
+    scroll-margin-top: 7rem;
+  }
+  *:not(code) {
+    max-inline-size: 55ch;
+  }
+  code {
+    max-inline-size: 100ch;
+  }
+
+  pre.astro-code {
+    max-inline-size: 75ch;
+    margin-block: var(--content-gap);
+    padding: 1.25rem;
+    overflow-x: auto;
+    border: 1px solid color-mix(in srgb, var(--white) 12%, transparent);
+    border-radius: var(--radius-md);
+    font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas,
+      monospace;
+    font-size: var(--fs-p);
+    line-height: 1.7;
+    tab-size: 2;
+
+    code {
+      display: block;
+      min-inline-size: max-content;
+    }
+  }
+
+  :not(pre) > code {
+    padding: var(--secondary-card__padding);
+    border-radius: 0.25rem;
+    background: color-mix(in srgb, var(--secondary-900) 25%, transparent);
+  }
+
+  p code {
+    padding: 0.75rem;
+    background: color-mix(in srgb, var(--primary) 10%, var(--white));
+  }
+ 
+}
+
+.toc {
+  padding: var(--card__padding);
+  background-color: color-mix(in srgb, var(--black) 85%, var(--white));
+  color: var(--white);
+  border-radius: var(--radius-sm);
+}
+.toc__list {
+  display: grid;
+  gap: var(--gap-sm);
+}
+.toc__link {
+  color: var(--white);
 }

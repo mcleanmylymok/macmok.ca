@@ -1,0 +1,28 @@
+---
+import type { CollectionEntry } from "astro:content";
+
+interface Props {
+    title: string;
+    id: string;
+    articles: CollectionEntry<"articles">[];
+    currentArticle: string;
+}
+
+const { id, title, articles, currentArticle } = Astro.props;
+---
+<nav class="series-widget" aria-label={`More posts in ${title}`}>
+    <span class="series-widget__heading">Also in {title};</span>
+    <ol class="series-widget__list">
+        {
+            articles.slice(0, 9).map((a) => (
+                <li>
+                    <a href={`/blog/${a.id}`} 
+                    aria-current={a.id === currentArticle ? "page"  : undefined}
+                    class="series-widget__link">{a.data.title}</a>
+                </li>
+                
+            ))
+        }
+        <li><a href={`/series/${id}`}>View the full series</a></li>
+    </ol>
+</nav>

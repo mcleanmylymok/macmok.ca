@@ -39,6 +39,11 @@
   gap: var(--grid-gap);
 }
 
+// WORK
+.home-work {
+  background: color-mix(in srgb, var(--secondary) 85%, var(--white));
+  color: var(--white);
+}
 // SKILLS
 .skills {
   @include section-theme(var(--black), var(--secondary-bg__ultra-light));

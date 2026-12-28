@@ -8,6 +8,7 @@ import Container from "../../components/container.astro";
 import MainTemplate from "../../templates/main-template.astro";
 import Intro from "../../components/intro/index.astro";
 import Article from "../../components/content-api/articles/article-card.astro";
+import SeriesCard from "../../components/content-api/series/series-card.astro";
 
 import { getCollection } from "astro:content";
 import type { CollectionEntry } from "astro:content";
@@ -22,13 +23,41 @@ export const getStaticPaths: GetStaticPaths = async ({ paginate }) => {
     (a, b) => b.data.date.valueOf() - a.data.date.valueOf()
   );
 
-  return paginate(articles, { pageSize: 5});
-}
+  return paginate(articles, { pageSize: 5 });
+};
 
 const { page } = Astro.props;
+
+const [seriesEntries, articles] = await Promise.all([
+  getCollection("series"),
+  getCollection("articles"),
+]);
+
+const archive = seriesEntries
+  .map((series) => {
+    const articleCount = articles.filter(
+      (article) =>
+        article.data.series?.id
+          .replace(/^src\/content\/series\//, "")
+          .replace(/\.mdx$/, "") === series.id,
+    ).length;
+
+    return { series, articleCount };
+  })
+  .sort((a, b) =>
+    a.series.data.title.localeCompare(b.series.data.title),
+  );
 ---
 
-<MainTemplate title="Blog" lede="Find all my brilliant blog articles here">
+<MainTemplate title="McLean Mylymok | Blog" lede="The home for all my trainings, reviews and essays." keywords={[
+  "Blog",
+  "McLean Mylymok's blog",
+  "Mac Mylymok's blog",
+  "Mac Mylymok's nerdy blog",
+  "Essays"
+]} author="McLean Mylymok"> 
+
+<!-- Hero -->
   <section class="blog-hero">
     <Container 
     customClass="blog-hero__inner">
@@ -41,12 +70,13 @@ const { page } = Astro.props;
     </Container>
   </section>
 
-  <section class="site-list">
-    <Container customClass="post-list__inner">
+  <!-- Main post feed -->
+  <section class="post-feed">
+    <Container customClass="post-feed__inner">
       <h2 class="sr-only">Recent posts</h2>
-      <ul class="">
+      <ul class="post-feed__list">
         {page.data.map((article) => (
-          <li class="post-list__post-wrapper"><Article content={article} /></li>
+          <li class="post-feed__post-wrapper"><Article content={article} /></li>
         ))}
       </ul>
       {page.lastPage > 1 && (
@@ -68,6 +98,27 @@ const { page } = Astro.props;
       )}
     </Container>
   </section>
+  <!-- series -->
+   <!-- Series Feed -->
+     <section class="series-feed">
+      <Container customClass="series-feed__inner" smartSpacing>
+        <Intro 
+        blockName="series-feed"
+        marketingHeading="Some Ideas Can't Fit Into A Single Post"
+        lede="Explore my various reading lists and series. Free courses  coming this summer!"
+        />
+
+        <ul class="series-feed__series-list">
+          {
+            archive.map(({ series, articleCount }) => (
+              <li>
+                <SeriesCard series={series} articleCount={articleCount} />
+              </li>
+            ))
+          }
+        </ul>
+      </Container>
+     </section>
 
   <!-- substack -->
    <section class="press">

@@ -2,10 +2,12 @@
 import MainTemplate from "../templates/main-template.astro";
 import Container from "../components/container.astro";
 import ContactAlpha from "../components/frames/contact-alpha.astro";
+import Accordion from "../components/accordion/index.astro"
 
 // Loops
-import methods from "../loops/contact-methods.json"
+import methods from "../loops/contact-methods.json";
 import { Icon } from "astro-icon/components";
+import WebQuestions from "../components/frames/web-questions.astro";
 ---
 
 <MainTemplate title="McLean Mylymok | Contact" lede="If you want get in touch with me, you can do so here. I would love to hear from you, and hear about your projects. " noCta author="McLean Mylymok" keywords={[
@@ -50,4 +52,7 @@ import { Icon } from "astro-icon/components";
             </ul>
         </Container>
      </section>
+     
+     <!-- questions  -->
+    <WebQuestions />
 </MainTemplate>

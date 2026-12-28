@@ -1,0 +1,21 @@
+name: Substack draft
+on:
+  push:
+    branches: [main]
+    paths: ["src/content/articles/**"]
+jobs:
+  draft:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with: { fetch-depth: 0 }
+      - uses: actions/setup-python@v5
+        with: { python-version: "3.12" }
+      - run: pip install python-substack==0.11.0 python-frontmatter
+      - env:
+          BEFORE: ${{ github.event.before }}
+          COOKIES_STRING: ${{ secrets.SUBSTACK_COOKIES }}
+          PUBLICATION_URL: ${{ secrets.SUBSTACK_URL }}
+        run: |
+          git diff -z --name-only --diff-filter=AMR $BEFORE HEAD -- src/content/articles |
+            xargs -0 -r python scripts/to_substack.py

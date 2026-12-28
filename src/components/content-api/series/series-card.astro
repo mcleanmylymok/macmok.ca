@@ -1,0 +1,17 @@
+---
+import type { CollectionEntry } from "astro:content";
+
+type Props = {
+  series: CollectionEntry<"series">;
+  articleCount: number;
+};
+
+const { series, articleCount } = Astro.props;
+const articleLabel = articleCount === 1 ? "article" : "articles";
+---
+<article class="series-card">
+  <h3 class="series-card__heading">{series.data.title}</h3>
+  <p class="series-card__description">{series.data.description}</p>
+  <p class="series-card__count">{articleCount} {articleLabel}</p>
+  <a href={`/series/${series.id}`} class="series-card__link">View series</a>
+</article>

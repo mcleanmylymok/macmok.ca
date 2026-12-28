@@ -132,7 +132,7 @@ export default defineConfig({
               },
             ],
           },
-          { type: "boolean", name: "shootToSubstack", label: "Shoot to Substack drafts" },
+          { type: "boolean", name: "shootToSubstack", label: "Shoot to Substack drafts" , ui: { component: "toggle", toggleLabels: true },},
           { type: "rich-text", name: "body", label: "Body", isBody: true },
         ],
       },

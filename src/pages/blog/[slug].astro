@@ -67,6 +67,27 @@ const seriesArticles = series
 ---
 
 <MainTemplate title={title} lede={lede} author={resolvedAuthor?.data.name}>
+   <button id="copy-substack" type="button" hidden>Copy for Substack</button>
+
+<script>
+  const button = document.querySelector<HTMLButtonElement>("#copy-substack");
+  const body = document.querySelector("div.longform");
+
+  if (button && body && location.search.includes("substack")) {
+    button.hidden = false;
+    button.addEventListener("click", async () => {
+      const copy = body.cloneNode(true) as HTMLElement;
+      copy.querySelectorAll("img").forEach((img) => (img.src = img.src));
+      await navigator.clipboard.write([
+        new ClipboardItem({
+          "text/html": new Blob([copy.innerHTML], { type: "text/html" }),
+          "text/plain": new Blob([body.textContent ?? ""], { type: "text/plain" }),
+        }),
+      ]);
+      button.textContent = "Copied!";
+    });
+  }
+</script>
   <section class="article-hero">
     <Container width="standard" customClass="article-hero__inner">
       <div class="article-hero__content-wrapper">
@@ -166,4 +187,5 @@ const seriesArticles = series
       )}
     </Container>
   </section>
+ 
 </MainTemplate>

@@ -18,7 +18,6 @@ const articles = defineCollection({
       .default([]),
     author: reference("authors").optional(),
     series: reference("series").optional(),
-    shootToSubstack: z.boolean().optional(),
   }),
 });
 // series
